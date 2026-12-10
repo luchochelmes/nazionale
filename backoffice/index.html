@@ -425,31 +425,38 @@ const TSZ = ['S', 'M', 'L', 'XL'];
 const P = (id, name, cat, price, old, stock, nuevo, dest, desc, color) => ({ id, name, cat, price, old, stock, nuevo, dest, pub: true, desc, color });
 const st = (a) => Object.fromEntries(TSZ.map((s, i) => [s, a[i]]));
 const PRODUCTS = [
-  P(1, 'Remera Oversize Arena', 'Remeras', 32900, null, st([6, 12, 9, 3]), true, true, 'Algodón peinado 24/1, corte oversize con hombro caído.', 'Arena'),
-  P(2, 'Remera Oversize Negra', 'Remeras', 32900, null, st([4, 14, 11, 6]), false, true, 'Algodón peinado 24/1, cuello reforzado.', 'Negro'),
-  P(3, 'Remera Oversize Salvia', 'Remeras', 26300, 32900, st([2, 5, 1, 0]), false, true, 'Teñido en prenda, tacto suave.', 'Salvia'),
-  P(4, 'Remera Box Fit Hueso', 'Remeras', 29900, null, st([8, 10, 7, 4]), true, false, 'Corte recto y corto.', 'Hueso'),
-  { ...P(8, 'Botín Cuero Chelsea', 'Botines', 119900, null, { '39': 1, '40': 2, '41': 3, '42': 2, '43': 1, '44': 0 }, true, false, 'Cuero vacuno curtido al vegetal.', 'Suela') }
+  P(1, 'Remera Curva Sud', 'Remeras', 42900, null, st([8, 14, 10, 4]), true, true, 'Remera oversize de algodón peinado con estampa frontal y etiqueta tejida en la manga. Hombro caído y cuello acanalado.', 'Rojo'),
+  P(2, 'Remera Il Calcio', 'Remeras', 42900, null, st([5, 11, 9, 3]), false, false, 'Remera oversize blanca con estampa bordó. Algodón peinado de alto gramaje que mantiene la forma lavado tras lavado.', 'Blanco'),
+  P(3, 'Remera La Squadra', 'Remeras', 42900, null, st([6, 10, 8, 2]), false, false, 'Remera oversize en gris melange con estampa azul marino. Calce amplio y largo justo.', 'Gris melange'),
+  P(4, 'Remera Numero Dieci', 'Remeras', 42900, null, st([9, 15, 11, 6]), true, true, 'Remera oversize celeste con estampa negra. Un homenaje a la camiseta más pesada de la cancha.', 'Celeste'),
+  P(5, 'Remera Il Giocatore', 'Remeras', 34300, 42900, st([3, 7, 5, 1]), false, false, 'Remera oversize azul marino con estampa gris perla. Algodón peinado y costuras reforzadas.', 'Azul marino'),
+  P(6, 'Remera Domenica allo Stadio', 'Remeras', 42900, null, st([7, 12, 9, 4]), false, true, 'Remera oversize color crema con estampa bordó en dos líneas. Para los domingos de cancha.', 'Crema'),
+  P(7, 'Remera Passione', 'Remeras', 42900, null, st([5, 9, 7, 3]), false, false, 'Remera oversize negra con estampa crema de gran tamaño. Algodón peinado de tacto suave.', 'Negro'),
+  P(8, 'Nata per il Calcio Blanca', 'Remeras', 34900, null, st([10, 16, 12, 5]), true, true, 'Remera de calce regular con estampa frontal en azul y dorado. Algodón 100% peinado.', 'Blanco'),
+  P(9, 'Nata per il Calcio Negra', 'Remeras', 34900, null, st([6, 11, 8, 3]), false, false, 'Remera negra de calce regular con escudo, pelota y laureles estampados al frente.', 'Negro'),
+  P(10, 'Nata per il Calcio Mini', 'Remeras', 32900, null, st([4, 8, 6, 2]), false, false, 'Remera crema con logo chico en el pecho. La versión más sobria de la colección.', 'Crema'),
+  { ...P(11, 'Botín Stadio Nero', 'Botines', 54900, null, { '39': 2, '40': 4, '41': 5, '42': 3, '43': 2, '44': 1 }, true, false, 'Botín de cuero sintético negro con suela antideslizante y cordones reforzados. Pensado para el día a día dentro y fuera de la cancha.', 'Negro') },
+  { ...P(12, 'Botín Stadio Crema', 'Botines', 54900, null, { '39': 1, '40': 2, '41': 3, '42': 2, '43': 1, '44': 0 }, false, false, 'Botín de cuero sintético color crema con detalles en bordó y suela antideslizante. Calce cómodo para todo el día.', 'Crema') }
 ];
 const O = (id, date, customer, email, phone, city, address, lines, ship, shipCost, payment, status) => ({ id, date, customer, email, phone, city, address, lines, ship, shipCost, payment, status, tracking: '', note: '' });
 const L = (name, size, qty, price) => ({ name, size, qty, price });
 const ORDERS = [
-  O('#1052', '10 dic · 11:42', 'Martina Ferreyra', 'martina.f@gmail.com', '351 612 4410', 'Córdoba Capital', 'Achával Rodríguez 220', [L('Remera Oversize Arena', 'M', 2, 32900)], 'Retiro en showroom', 0, 'Mercado Pago · 3 cuotas', 'pagado'),
-  O('#1051', '10 dic · 09:15', 'Tomás Bustos', 'tbustos@outlook.com', '351 455 0921', 'Villa Carlos Paz', 'San Martín 1840', [L('Remera Oversize Arena', 'L', 1, 32900), L('Remera Oversize Negra', 'L', 1, 32900)], 'Andreani a domicilio', 0, 'VISA · 6 cuotas', 'pagado'),
-  O('#1050', '9 dic · 21:03', 'Lucía Paredes', 'lu.paredes@gmail.com', '11 5023 8812', 'CABA', 'Thames 1450, 3B', [L('Remera Box Fit Hueso', 'S', 2, 29900)], 'Correo Argentino', 6900, 'Transferencia', 'pendiente'),
-  O('#1049', '9 dic · 17:40', 'Federico Allende', 'fallende@gmail.com', '351 300 7721', 'Córdoba Capital', 'Bv. Chacabuco 512', [L('Botín Cuero Chelsea', '42', 1, 119900)], 'Andreani a domicilio', 0, 'Mercado Pago · 6 cuotas', 'preparacion'),
-  O('#1048', '9 dic · 12:28', 'Camila Ríos', 'camirios@gmail.com', '341 622 1093', 'Rosario', 'Pellegrini 980', [L('Remera Oversize Salvia', 'M', 1, 26300), L('Remera Box Fit Hueso', 'M', 1, 29900)], 'Andreani a domicilio', 6900, 'Mastercard · 3 cuotas', 'enviado'),
-  O('#1047', '8 dic · 19:55', 'Joaquín Molina', 'joaco.molina@gmail.com', '351 588 3012', 'Córdoba Capital', 'Obispo Trejo 1100', [L('Botín Cuero Chelsea', '41', 1, 119900)], 'Retiro en showroom', 0, 'Mercado Pago', 'entregado'),
-  O('#1046', '8 dic · 10:12', 'Sofía Quiroga', 'sofiq@hotmail.com', '261 410 2290', 'Mendoza', 'Sarmiento 233', [L('Remera Oversize Negra', 'S', 3, 32900)], 'Andreani a domicilio', 0, 'AMEX', 'enviado'),
-  O('#1045', '7 dic · 16:47', 'Bruno Herrera', 'bherrera@gmail.com', '351 701 6623', 'Río Cuarto', 'Constitución 640', [L('Remera Oversize Salvia', 'L', 1, 26300)], 'Correo Argentino', 6900, 'Mercado Pago', 'cancelado'),
-  O('#1044', '7 dic · 09:30', 'Valentina Sosa', 'vale.sosa@gmail.com', '351 233 9987', 'Córdoba Capital', 'Fructuoso Rivera 302', [L('Remera Oversize Negra', 'M', 1, 32900)], 'Retiro en showroom', 0, 'VISA · 3 cuotas', 'entregado'),
-  O('#1043', '6 dic · 22:18', 'Agustín Peralta', 'aperalta@gmail.com', '351 640 1188', 'Alta Gracia', 'Belgrano 77', [L('Remera Oversize Arena', 'XL', 1, 32900), L('Remera Box Fit Hueso', 'XL', 1, 29900)], 'Andreani a domicilio', 6900, 'Mercado Pago · 3 cuotas', 'pagado')
+  O('#1052', '10 dic · 11:42', 'Martina Ferreyra', 'martina.f@gmail.com', '351 612 4410', 'Córdoba Capital', 'Achával Rodríguez 220', [L('Remera Curva Sud', 'M', 2, 42900)], 'Retiro en showroom', 0, 'Mercado Pago · 3 cuotas', 'pagado'),
+  O('#1051', '10 dic · 09:15', 'Tomás Bustos', 'tbustos@outlook.com', '351 455 0921', 'Villa Carlos Paz', 'San Martín 1840', [L('Remera Numero Dieci', 'L', 1, 42900), L('Remera Passione', 'L', 1, 42900)], 'Andreani a domicilio', 0, 'VISA · 6 cuotas', 'pagado'),
+  O('#1050', '9 dic · 21:03', 'Lucía Paredes', 'lu.paredes@gmail.com', '11 5023 8812', 'CABA', 'Thames 1450, 3B', [L('Nata per il Calcio Mini', 'S', 2, 32900)], 'Correo Argentino', 6900, 'Transferencia', 'pendiente'),
+  O('#1049', '9 dic · 17:40', 'Federico Allende', 'fallende@gmail.com', '351 300 7721', 'Córdoba Capital', 'Bv. Chacabuco 512', [L('Botín Stadio Nero', '42', 1, 54900)], 'Andreani a domicilio', 0, 'Mercado Pago · 6 cuotas', 'preparacion'),
+  O('#1048', '9 dic · 12:28', 'Camila Ríos', 'camirios@gmail.com', '341 622 1093', 'Rosario', 'Pellegrini 980', [L('Remera Il Giocatore', 'M', 1, 34300), L('Nata per il Calcio Blanca', 'M', 1, 34900)], 'Andreani a domicilio', 6900, 'Mastercard · 3 cuotas', 'enviado'),
+  O('#1047', '8 dic · 19:55', 'Joaquín Molina', 'joaco.molina@gmail.com', '351 588 3012', 'Córdoba Capital', 'Obispo Trejo 1100', [L('Botín Stadio Crema', '41', 1, 54900)], 'Retiro en showroom', 0, 'Mercado Pago', 'entregado'),
+  O('#1046', '8 dic · 10:12', 'Sofía Quiroga', 'sofiq@hotmail.com', '261 410 2290', 'Mendoza', 'Sarmiento 233', [L('Remera Passione', 'S', 3, 42900)], 'Andreani a domicilio', 0, 'AMEX', 'enviado'),
+  O('#1045', '7 dic · 16:47', 'Bruno Herrera', 'bherrera@gmail.com', '351 701 6623', 'Río Cuarto', 'Constitución 640', [L('Remera Il Giocatore', 'L', 1, 34300)], 'Correo Argentino', 6900, 'Mercado Pago', 'cancelado'),
+  O('#1044', '7 dic · 09:30', 'Valentina Sosa', 'vale.sosa@gmail.com', '351 233 9987', 'Córdoba Capital', 'Fructuoso Rivera 302', [L('Remera Passione', 'M', 1, 42900)], 'Retiro en showroom', 0, 'VISA · 3 cuotas', 'entregado'),
+  O('#1043', '6 dic · 22:18', 'Agustín Peralta', 'aperalta@gmail.com', '351 640 1188', 'Alta Gracia', 'Belgrano 77', [L('Remera Curva Sud', 'XL', 1, 42900), L('Nata per il Calcio Negra', 'XL', 1, 34900)], 'Andreani a domicilio', 6900, 'Mercado Pago · 3 cuotas', 'pagado')
 ];
 const RETURNS = [
-  { id: 'C-118', order: '#1044', customer: 'Valentina Sosa', item: 'Remera Oversize Negra (M → L)', type: 'Cambio de talle', reason: 'Le quedó chico de mangas', date: '9 dic', status: 'Pendiente' },
-  { id: 'A-021', order: '#1047', customer: 'Joaquín Molina', item: 'Botín Cuero Chelsea', type: 'Botón de arrepentimiento', reason: 'Solicita reintegro total', date: '9 dic', status: 'Pendiente' },
-  { id: 'C-117', order: '#1039', customer: 'Paula Gómez', item: 'Remera Oversize Negra (L → M)', type: 'Cambio de talle', reason: 'Prefiere un talle menos', date: '5 dic', status: 'Aprobado' },
-  { id: 'C-116', order: '#1031', customer: 'Nicolás Vera', item: 'Remera Box Fit Hueso', type: 'Cambio de color', reason: 'Fuera de plazo (34 días)', date: '2 dic', status: 'Rechazado' }
+  { id: 'C-118', order: '#1044', customer: 'Valentina Sosa', item: 'Remera Passione (M → L)', type: 'Cambio de talle', reason: 'Le quedó chico de mangas', date: '9 dic', status: 'Pendiente' },
+  { id: 'A-021', order: '#1047', customer: 'Joaquín Molina', item: 'Botín Stadio Crema', type: 'Botón de arrepentimiento', reason: 'Solicita reintegro total', date: '9 dic', status: 'Pendiente' },
+  { id: 'C-117', order: '#1039', customer: 'Paula Gómez', item: 'Remera Passione (L → M)', type: 'Cambio de talle', reason: 'Prefiere un talle menos', date: '5 dic', status: 'Aprobado' },
+  { id: 'C-116', order: '#1031', customer: 'Nicolás Vera', item: 'Nata per il Calcio Mini', type: 'Cambio de color', reason: 'Fuera de plazo (34 días)', date: '2 dic', status: 'Rechazado' }
 ];
 const SUBS = ['ana.lopez@gmail.com', 'mfernandez@outlook.com', 'juli.castro@gmail.com', 'rodrigo.paz@gmail.com', 'caro.benitez@hotmail.com', 'diego.luna@gmail.com', 'mica.torres@gmail.com', 'santi.ortiz@gmail.com'].map((email, i) => ({ email, date: (10 - i) + ' dic' }));
 const CUSTOMERS = [
@@ -597,7 +604,7 @@ class Component extends DCLogic {
       saveAll: () => this.flash('Cambios guardados y publicados'),
       kpis, chart, chartTotal: fmt(CHART.reduce((a, b) => a + b, 0) * 1000), alerts,
       recentOrders: s.orders.slice(0, 5).map(o => this.orderView(o)),
-      topProducts: [['Remera Oversize Negra', 42], ['Remera Oversize Arena', 37], ['Botín Cuero Chelsea', 21], ['Remera Oversize Salvia', 18], ['Remera Box Fit Hueso', 11]].map(([name, units], i) => ({ rank: '0' + (i + 1), name, units })),
+      topProducts: [['Remera Curva Sud', 42], ['Remera Numero Dieci', 37], ['Botín Stadio Nero', 21], ['Nata per il Calcio Blanca', 18], ['Remera Domenica allo Stadio', 11]].map(([name, units], i) => ({ rank: '0' + (i + 1), name, units })),
       goPedidos: () => this.go('pedidos'),
       orderTabs, orderRows, noOrders: orderRows.length === 0, orderQuery: s.orderQuery, setOrderQuery: e => this.setState({ orderQuery: e.target.value }),
       order, orderStatusBtns,
