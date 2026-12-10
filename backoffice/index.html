@@ -476,7 +476,7 @@ class Component extends DCLogic {
       email: 'hola@nazionale.com.ar', phone: '+54 351 400 2027', address: 'Belgrano 750, Güemes, Córdoba Capital', hours: 'Lun a sáb, 10 a 20 h',
       instagram: 'https://instagram.com', pinterest: 'https://pinterest.com', tiktok: 'https://tiktok.com'
     },
-    payments: [['VISA', true], ['Mastercard', true], ['AMEX', true], ['Mercado Pago', true], ['Transferencia', true]]
+    payments: [['Transferencia', true], ['Mercado Pago', true]]
   };
 
   flash(msg) { this.setState({ toast: msg }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2200); }
