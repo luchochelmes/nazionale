@@ -466,15 +466,14 @@ class Component extends DCLogic {
       aboutTitle: 'Diseñado por nosotros, pensado para vos',
       about1: 'Todo en NAZIONALE lo diseñamos nosotros, pensando en prendas que se puedan usar día a día: que queden bien, sean cómodas, lindas y baratas.',
       about2: 'Creemos en prendas que se usan todos los días y mejoran con el tiempo: fibras naturales, cortes precisos y una paleta que no pasa de moda. Menos piezas, mejor hechas.',
-      s1v: '100%', s1t: 'Fibras naturales: algodón pima, lino y lana merino.',
-      s2v: '24', s2t: 'Medidas en cada molde, ajustadas a mano en el taller.',
-      s3v: '100km', s3t: 'Todo se produce a menos de 100 km de nuestro estudio.'
+      s1v: '100%', s1t: 'Algodón peinado en todas las remeras.',
+      s2v: '24', s2t: 'Medidas pensadas para un calce prolijo en cada talle.'
     },
-    news: { title: 'Newsletter', text: 'Novedades del taller, una vez al mes.', ok: '¡Gracias! Te escribimos pronto.' },
+    news: { title: 'Newsletter', text: 'Novedades de la marca, una vez al mes.', ok: '¡Gracias! Te escribimos pronto.' },
     settings: {
       freeShip: '150000', shipCost: '6900', changeDays: '30', cuotas: '3',
-      email: 'hola@nazionale.com.ar', phone: '+54 351 400 2027', address: 'Belgrano 750, Güemes, Córdoba Capital', hours: 'Lun a sáb, 10 a 20 h',
-      instagram: 'https://instagram.com', pinterest: 'https://pinterest.com', tiktok: 'https://tiktok.com'
+      email: 'hola@nazionale.com.ar', phone: '+54 351 400 2027', address: '', hours: '',
+      instagram: '', pinterest: '', tiktok: ''
     },
     payments: [['Transferencia', true], ['Mercado Pago', true]]
   };
@@ -563,13 +562,13 @@ class Component extends DCLogic {
       { title: 'Barra de anuncios', sub: 'Texto en movimiento debajo del hero', fields: [F('Mensajes (separados por ·)', 'announce', 0, '1 / -1')], hasImages: false, images: [] },
       { title: 'Hero', sub: 'Primera pantalla de la home', fields: [F('Etiqueta', 'heroKicker'), F('Palabra en cursiva', 'heroItalic'), F('Título', 'heroTitle', 0, '1 / -1'), F('Bajada', 'heroText', 1, '1 / -1'), F('Botón principal', 'heroCta1'), F('Botón secundario', 'heroCta2')], hasImages: true, images: ['perchero · frente 1', 'perchero · espalda 1', 'perchero · frente 2', 'perchero · espalda 2'] },
       { title: 'Destacados', sub: 'Los productos se eligen con el interruptor "Destacado" en cada producto', fields: [F('Título de la sección', 'featTitle', 0, '1 / -1')], hasImages: false, images: [] },
-      { title: 'Quiénes somos', sub: 'Sección Nosotros y sus tres cifras', fields: [F('Título', 'aboutTitle', 0, '1 / -1'), F('Párrafo 1', 'about1', 1, '1 / -1'), F('Párrafo 2', 'about2', 1, '1 / -1'), F('01 Materiales · cifra', 's1v'), F('01 · texto', 's1t'), F('02 Corte · cifra', 's2v'), F('02 · texto', 's2t'), F('03 Origen · cifra', 's3v'), F('03 · texto', 's3t')], hasImages: false, images: [] }
+      { title: 'Quiénes somos', sub: 'Sección Nosotros y sus dos cifras', fields: [F('Título', 'aboutTitle', 0, '1 / -1'), F('Párrafo 1', 'about1', 1, '1 / -1'), F('Párrafo 2', 'about2', 1, '1 / -1'), F('01 Materiales · cifra', 's1v'), F('01 · texto', 's1t'), F('02 Corte · cifra', 's2v'), F('02 · texto', 's2t')], hasImages: false, images: [] }
     ];
     const setS = k => e => { const v = e.target.value; this.setState(st => ({ settings: { ...st.settings, [k]: v } })); };
     const G = (label, k) => ({ label, value: s.settings[k], onChange: setS(k) });
     const settingsGroups = [
       { title: 'Envíos, cuotas y cambios', fields: [G('Envío gratis desde ($)', 'freeShip'), G('Costo de envío estándar ($)', 'shipCost'), G('Cuotas sin interés', 'cuotas'), G('Días para cambios sin cargo', 'changeDays')] },
-      { title: 'Contacto y showroom', fields: [G('Email', 'email'), G('Teléfono', 'phone'), G('Dirección', 'address'), G('Horario', 'hours')] },
+      { title: 'Contacto', fields: [G('Email', 'email'), G('Teléfono', 'phone'), G('Dirección (opcional)', 'address'), G('Horario (opcional)', 'hours')] },
       { title: 'Redes sociales', fields: [G('Instagram', 'instagram'), G('Pinterest', 'pinterest'), G('TikTok', 'tiktok')] }
     ];
     const payments = s.payments.map(([name, on], i) => ({ name, ...this.toggleStyle(on), toggle: () => this.setState(st => ({ payments: st.payments.map((p, j) => j === i ? [p[0], !p[1]] : p) })) }));
