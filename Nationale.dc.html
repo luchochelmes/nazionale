@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAZIONALE — Córdoba, Argentina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#F3EDE2;color:#121212;font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+a:hover{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:2px solid #A8232F;outline-offset:3px}
+::selection{background:#121212;color:#F3EDE2}
+html[data-cursor-on],html[data-cursor-on] *{cursor:none!important}
+[data-hscroll]::-webkit-scrollbar{display:none}
+input::placeholder{color:currentColor;opacity:.5}
+@keyframes nat-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+</style>
+</helmet>
+
+<header ref="{{ navRef }}" style="position:fixed; top:0; left:0; right:0; z-index:100; color:var(--nf,#121212); background:var(--nb,rgba(243,237,226,.72)); backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15); border-bottom:1px solid var(--nl,rgba(18,18,18,.12)); transition:background-color .5s cubic-bezier(.22,1,.36,1), color .5s cubic-bezier(.22,1,.36,1), border-color .5s cubic-bezier(.22,1,.36,1)">
+  <nav aria-label="Principal" style="max-width:1280px; margin:0 auto; padding:0 var(--m,32px); box-sizing:content-box; height:var(--nh,80px); transition:height .5s cubic-bezier(.22,1,.36,1); display:grid; grid-template-columns:repeat(var(--cols,12),minmax(0,1fr)); column-gap:var(--gut,24px); align-items:center">
+    <a href="#inicio" aria-label="NAZIONALE, ir al inicio" style="grid-column:var(--g-logo,1 / span 3); font-family:'Bodoni Moda',serif; font-size:21px; font-weight:500; letter-spacing:.34em; white-space:nowrap; line-height:1; display:flex; flex-direction:column; align-items:flex-start; gap:6px">NAZIONALE<span aria-hidden="true" style="display:flex; height:2px; width:30px"><span style="flex:1; background:#1E6B47"></span><span style="flex:1; background:#F3EDE2; box-shadow:inset 0 0 0 .5px rgba(18,18,18,.25)"></span><span style="flex:1; background:#A8232F"></span></span></a>
+    <ul style="grid-column:var(--g-links,4 / span 6); display:var(--show-links,flex); justify-content:center; gap:40px; list-style:none; margin:0; padding:0">
+      <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="4">
+        <li><a href="{{ l.href }}" aria-current="{{ l.current }}" style="display:block; font-size:13px; font-weight:500; letter-spacing:.06em; padding:8px 0; background-image:linear-gradient(currentColor,currentColor); background-repeat:no-repeat; background-position:0 100%; background-size:{{ l.bs }}; transition:background-size .5s cubic-bezier(.22,1,.36,1)" style-hover="background-size:100% 1px">{{ l.label }}</a></li>
+      </sc-for>
+    </ul>
+    <div style="grid-column:var(--g-actions,10 / span 3); display:flex; justify-content:flex-end; align-items:center; gap:4px">
+      <button onClick="{{ toggleSearch }}" aria-label="Buscar" aria-expanded="{{ searchExp }}" style="width:44px; height:44px; display:flex; align-items:center; justify-content:center; border:0; background:transparent; color:inherit; padding:0">
+        <span style="position:relative; width:18px; height:18px; display:block"><span style="position:absolute; left:0; top:0; width:13px; height:13px; border:1.5px solid currentColor; border-radius:50%"></span><span style="position:absolute; left:11px; top:12px; width:7px; height:1.5px; background:currentColor; transform:rotate(45deg); transform-origin:0 50%"></span></span>
+      </button>
+      <button ref="{{ cartBtnRef }}" onClick="{{ openCart }}" aria-label="{{ cartAria }}" style="position:relative; width:44px; height:44px; display:flex; align-items:center; justify-content:center; border:0; background:transparent; color:inherit; padding:0">
+        <span style="position:relative; width:18px; height:20px; display:block"><span style="position:absolute; left:0; right:0; bottom:0; height:14px; border:1.5px solid currentColor; border-radius:1px"></span><span style="position:absolute; left:5px; top:0; width:8px; height:9px; border:1.5px solid currentColor; border-bottom:0; border-radius:4px 4px 0 0"></span></span>
+        <span ref="{{ badgeRef }}" aria-hidden="true" style="position:absolute; top:4px; right:2px; min-width:18px; height:18px; padding:0 5px; border-radius:9px; background:#A8232F; color:#fff; font-size:10px; font-weight:700; line-height:18px; text-align:center; opacity:{{ badgeOp }}; transition:opacity .3s">{{ cartCount }}</span>
+      </button>
+      <button onClick="{{ toggleMenu }}" aria-label="{{ menuAria }}" aria-expanded="{{ menuExp }}" style="display:var(--show-burger,none); width:44px; height:44px; align-items:center; justify-content:center; border:0; background:transparent; color:inherit; padding:0; position:relative">
+        <span style="position:absolute; left:12px; width:20px; height:1.5px; background:currentColor; top:18px; transition:transform .5s cubic-bezier(.22,1,.36,1); transform:{{ burger1 }}"></span>
+        <span style="position:absolute; left:12px; width:20px; height:1.5px; background:currentColor; top:25px; transition:transform .5s cubic-bezier(.22,1,.36,1); transform:{{ burger2 }}"></span>
+      </button>
+    </div>
+  </nav>
+  <sc-if value="{{ searchOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="border-top:1px solid var(--nl,rgba(18,18,18,.12))">
+      <div style="max-width:1280px; margin:0 auto; padding:0 var(--m,32px); box-sizing:content-box; display:grid; grid-template-columns:repeat(var(--cols,12),minmax(0,1fr)); column-gap:var(--gut,24px)">
+        <label style="grid-column:1 / -1; display:flex; align-items:center; gap:16px; height:80px">
+          <span style="font-size:11px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; opacity:.7">Buscar</span>
+          <input ref="{{ searchRef }}" value="{{ query }}" onChange="{{ onQuery }}" onKeyDown="{{ onQueryKey }}" placeholder="Buscar remeras, lino, cashmere…" aria-label="Buscar productos" style="flex:1; min-width:0; height:48px; border:0; background:transparent; font-family:'Bodoni Moda',serif; font-size:28px; color:inherit; outline:none">
+          <button onClick="{{ toggleSearch }}" style="height:48px; padding:0 4px; border:0; background:transparent; color:inherit; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase">Cerrar</button>
+        </label>
+      </div>
+    </div>
+  </sc-if>
+</header>
+
+<div role="dialog" aria-modal="true" aria-label="Menú" style="position:fixed; inset:0; z-index:95; background:#F3EDE2; visibility:{{ menuVis }}; opacity:{{ menuO }}; transition:opacity .5s cubic-bezier(.22,1,.36,1), visibility .5s; padding-top:96px">
+  <div style="max-width:1280px; margin:0 auto; padding:0 var(--m,32px); box-sizing:content-box; display:grid; grid-template-columns:repeat(var(--cols,12),minmax(0,1fr)); column-gap:var(--gut,24px); row-gap:48px">
+    <p style="grid-column:1 / -1; margin:0; font-size:11px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:#6B665E">Menu</p>
+    <ul style="grid-column:1 / -1; list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px">
+      <sc-for list="{{ menuLinks }}" as="l" hint-placeholder-count="4">
+        <li style="transform:{{ l.y }}; opacity:{{ menuO }}; transition:transform .7s cubic-bezier(.22,1,.36,1) {{ l.d }}, opacity .6s ease {{ l.d }}"><a href="{{ l.href }}" onClick="{{ closeMenu }}" style="display:flex; align-items:baseline; gap:16px; font-family:'Bodoni Moda',serif; font-size:clamp(40px,10vw,72px); line-height:1.1; letter-spacing:-.01em"><span style="font-family:Manrope,sans-serif; font-size:12px; color:#6B665E; letter-spacing:.1em">{{ l.n }}</span>{{ l.label }}</a></li>
+      </sc-for>
+    </ul>
+    <p style="grid-column:1 / -1; margin:0; font-size:14px; line-height:1.6; color:#6B665E">Estudio y showroom en Güemes, Córdoba<br>hola@nazionale.com.ar</p>
+  </div>
+</div>
+
+<main>
+  <section id="inicio" data-section="" aria-label="Nueva colección 2027" style="position:relative; min-height:100vh; padding-top:calc(80px + var(--hero-top,56px)); padding-bottom:40px; display:flex; flex-direction:column; overflow:hidden; background:#F3EDE2">
+    <div style="width:100%; max-width:calc(1280px + 2 * var(--m,32px)); margin:0 auto; padding:0 var(--m,32px); box-sizing:border-box; display:grid; grid-template-columns:repeat(var(--cols,12),minmax(0,1fr)); column-gap:var(--gut,24px); row-gap:24px; align-items:end">
+      <div data-reveal="" style="grid-column:var(--g-hero-title,1 / span 8)">
+        <p style="margin:0 0 24px; display:flex; align-items:center; gap:12px; font-size:11px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:#6B665E"><span aria-hidden="true" style="width:24px; height:2px; background:#1E6B47"></span>Nueva colección 2027</p>
+        <h1 style="margin:0; font-family:'Bodoni Moda',serif; font-weight:400; font-size:clamp(44px,6.6vw,104px); line-height:.96; letter-spacing:-.025em; text-wrap:balance">Vestirse bien es una forma de <em style="font-style:italic">vivir</em></h1>
+      </div>
+      <div data-reveal="" style="grid-column:var(--g-hero-side,9 / span 4); display:flex; flex-direction:column; gap:24px; padding-bottom:8px">
+        <p style="margin:0; font-size:15px; line-height:1.65; color:#6B665E; max-width:38ch; text-wrap:pretty">Remeras oversize diseñadas y confeccionadas en Córdoba con algodón peinado. Cortes limpios, colores serenos y una calidad que se nota con el uso.</p>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:24px">
+          <a href="#catalogo" data-magnetic="" style="height:48px; padding:0 28px; display:inline-flex; align-items:center; justify-content:center; border-radius:2px; background:#A8232F; color:#fff; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; transition:background-color .3s" style-hover="background-color:#8C1C26; color:#fff">Ver colección</a>
+          <a href="#nosotros" style="font-size:13px; font-weight:500; padding:6px 0; background-image:linear-gradient(currentColor,currentColor); background-repeat:no-repeat; background-position:0 100%; background-size:100% 1px; transition:background-size .5s cubic-bezier(.22,1,.36,1)" style-hover="background-size:0% 1px">Nosotros</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="position:relative; flex:1; display:flex; flex-direction:column; justify-content:center; margin-top:72px; min-height:360px">
+      <div style="position:relative; height:6px">
+        <div ref="{{ barRef }}" aria-hidden="true" style="position:absolute; left:16px; right:16px; top:0; height:5px; border-radius:3px; background:linear-gradient(180deg,#EDEAE4 0%,#B3AFA7 45%,#76726B 100%); box-shadow:0 3px 6px rgba(70,50,30,.16); transform-origin:0 50%">
+          <span style="position:absolute; left:6px; bottom:3px; width:3px; height:40px; background:linear-gradient(90deg,#C9C5BD,#7B776F)"></span>
+          <span style="position:absolute; right:6px; bottom:3px; width:3px; height:40px; background:linear-gradient(90deg,#C9C5BD,#7B776F)"></span>
+        </div>
+      </div>
+      <div ref="{{ rackRef }}" data-hscroll="" data-cursor="Girar" role="group" aria-label="Perchero de la nueva colección. Usá Tab para recorrer las prendas y Enter para abrir la vista rápida." onClick="{{ onRackClick }}" style="position:relative; display:flex; justify-content:var(--rack-jc,space-evenly); overflow-x:var(--rack-ov,visible); overflow-y:var(--rack-ovy,visible); scroll-snap-type:x mandatory; scrollbar-width:none; padding:0 var(--rack-pad,24px) 96px; margin-top:-5px">
+        <sc-for list="{{ rack }}" as="r" hint-placeholder-count="10">
+          <button data-slot="{{ r.i }}" aria-label="{{ r.aria }}" onClick="{{ r.onClick }}" onFocus="{{ r.onFocus }}" onBlur="{{ r.onBlur }}" style="position:relative; flex:0 0 auto; width:var(--slot-w,clamp(96px,11vw,170px)); aspect-ratio:240 / 300; padding:0; border:0; background:none; scroll-snap-align:center; display:block">
+            <span data-shadow="" style="position:absolute; left:12%; right:12%; top:calc(100% + 10px); height:16px; border-radius:50%; background:radial-gradient(closest-side,rgba(80,56,30,.26),rgba(80,56,30,0)); display:block"></span>
+            <span data-drop="" style="position:absolute; inset:0; perspective:1200px; display:block">
+              <span data-pivot="" style="position:absolute; inset:0; display:block; transform-style:preserve-3d; transform-origin:50% 1%; will-change:transform">
+                <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22w%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23D49C63%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23A8693A%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237A4722%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M120%2044%20C98%2047%2052%2062%2020%2076%20C13%2079%2016%2087%2023%2086%20C58%2077%2098%2069%20120%2069%20C142%2069%20182%2077%20217%2086%20C224%2087%20227%2079%20220%2076%20C188%2062%20142%2047%20120%2044%20Z%22%20fill%3D%22url(%23w)%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2246%22%20r%3D%223.6%22%20fill%3D%22%239B9893%22%2F%3E%3Cpath%20d%3D%22M120%2044%20V22%20C120%2014%20129%2011%20129%206%20C129%200%20121%20-2%20116%203%22%20fill%3D%22none%22%20stroke%3D%22%238E8B86%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E" alt="" draggable="false" style="position:absolute; left:20%; top:0; width:60%; height:auto; display:block">
+                <img data-face="front" src="{{ r.front }}" alt="" draggable="false" style="position:absolute; left:0; top:11%; width:100%; height:89%; object-fit:contain; object-position:50% 0; display:block">
+                <img data-face="side" src="{{ r.back }}" alt="" draggable="false" style="position:absolute; left:0; top:11%; width:100%; height:89%; object-fit:contain; object-position:50% 0; opacity:0; display:block">
+              </span>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="width:100%; max-width:calc(1280px + 2 * var(--m,32px)); margin:-24px auto 0; padding:0 var(--m,32px); box-sizing:border-box; display:grid; grid-template-columns:repeat(var(--cols,12),minmax(0,1fr)); column-gap:var(--gut,24px); row-gap:8px; align-items:baseline">
+        <p aria-live="polite" style="grid-column:var(--g-cap-l,1 / span 6); margin:0; display:flex; flex-wrap:wrap; align-items:baseline; column-gap:16px; row-gap:4px; min-height:32px">
+          <span style="font-family:'Bodoni Moda',serif; font-size:24px; line-height:1.2">{{ capName }}</span>
+          <span style="font-size:13px; color:#6B665E">{{ capMeta }}</span>
+        </p>
+        <p style="grid-column:var(--g-cap-r,7 / span 6); margin:0; text-align:var(--cap-ta,right); font-size:11px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:#6B665E">{{ hint }}</p>
+      </div>
+    </div>
+  </section>
+
+  <div aria-hidden="true" style="display:flex; height:3px"><span style="flex:1; background:#1E6B47"></span><span style="flex:1; background:#F3EDE2"></span><span style="flex:1; background:#2F6DB5"></span></div>
+  <div aria-label="Beneficios" style="background:#121212; color:#F3EDE2; height:48px; overflow:hidden; display:flex; align-items:center">
+    <div aria-hidden="true" style="display:flex; width:max-content; animation:nat-marquee 40s linear infinite; will-change:transform">
+      <sc-for list="{{ marquee }}" as="m" hint-placeholder-count="16">
+        <span style="display:flex; align-items:center; gap:32px; padding-right:32px; font-size:11px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; white-space:nowrap">{{ m }}<span style="width:4px; height:4px; border-radius:50%; background:#F3EDE2; opacity:.5"></span></span>
+      </sc-for>
+    </div>
+    <span style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)">Envíos a todo el país · Cuotas sin interés · Cambios sin cargo · Hecho en Córdoba</span>
+  </div>
+
+  <section id="destacados" data-section="" style="padding:var(--sec,120px) 0; background:#F3EDE2">
+    <div style="max-width:1280px; margin:0 auto; padding:0 var(--m,32px); box-sizing:content-box; display:grid; grid-template-columns:repeat(var(--cols,12),minmax(0,1fr)); column-gap:var(--gut,24px); row-gap:24px; align-items:end">
+      <div data-reveal="" style="grid-column:var(--g-sec-title,1 / span 6)">
+        <p style="margin:0 0 16px; display:flex; align-items:center; gap:12px; font-size:11px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:#6B665E"><span aria-hidden="true" style="width:24px; height:2px; background:#2F6DB5"></span>Destacados</p>
+        <h2 style="margin:0; font-family:'Bodoni Moda',serif; font-weight:400; font-size:clamp(36px,4.4vw,64px); line-height:1.02; letter-spacing:-.02em; text-wrap:balance">Las más elegidas de la temporada</h2>
+      </div>
+      <a href="#catalogo" data-reveal="" style="grid-column:var(--g-sec-link,11 / span 2); justify-self:var(--link-js,end); font-size:13px; font-weight:500; padding:6px 0; white-space:nowrap; background-image:linear-gradient(currentColor,currentColor); background-repeat:no-repeat; background-position:0 100%; background-size:100% 1px; transition:background-size .5s cubic-bezier(.22,1,.36,1)" style-hover="background-size:0% 1px">Ver todo →</a>
+    </div>
+    <div style="max-width:1280px; margin:48px auto 0; padding:0 var(--m,32px); box-sizing:content-box; display:grid; grid-template-columns:repeat(var(--cols,12),minmax(0,1fr)); column-gap:var(--gut,24px); row-gap:40px">
+      <sc-for list="{{ featured }}" as="p" hint-placeholder-count="4">
+        <div data-reveal="" style="grid-column:var(--g-card,span 3); display:flex">
+          <article data-card="" data-cursor="Ver" onMouseEnter="{{ p.onEnter }}" onMouseLeave="{{ p.onLeave }}" onFocus="{{ p.onEnter }}" onBlur="{{ p.onLeave }}" style="flex:1; display:flex; flex-direction:column; background:#FBF9F5; transition:transform .5s cubic-bezier(.22,1,.36,1), box-shadow .5s cubic-bezier(.22,1,.36,1)" style-hover="transform:translateY(-4px); box-shadow:0 24px 48px -28px rgba(18,18,18,.35)">
+            <div onClick="{{ p.onOpen }}" style="position:relative; aspect-ratio:4 / 5; overflow:hidden">
+              <img data-img="" src="{{ p.front }}" alt="{{ p.alt }}" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; opacity:{{ p.frontOp }}; transform:scale({{ p.imgScale }}); transition:opacity .5s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1)">
+              <img src="{{ p.back }}" alt="" aria-hidden="true" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; opacity:{{ p.backOp }}; transform:scale({{ p.imgScale }}); transition:opacity .5s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1)">
+              <sc-if value="{{ p.isNew }}" hint-placeholder-val="{{ false }}"><span style="position:absolute; top:16px; left:16px; height:24px; padding:0 10px; display:flex; align-items:center; background:#2F6DB5; color:#fff; font-size:10px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; border-radius:2px">Nuevo</span></sc-if>
+              <sc-if value="{{ p.isSale }}" hint-placeholder-val="{{ false }}"><span style="position:absolute; top:16px; left:16px; height:24px; padding:0 10px; display:flex; align-items:center; background:#A8232F; color:#fff; font-size:10px; font-weight:700; letter-spacing:.12em; border-radius:2px">-20%</span></sc-if>
+              <button onClick="{{ p.onAdd }}" aria-label="{{ p.addAria }}" style="position:absolute; left:16px; right:16px; bottom:16px; height:48px; border:0; border-radius:2px; background:#A8232F; color:#fff; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; opacity:{{ p.addOp }}; transform:translateY({{ p.addY }}); transition:opacity .4s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1), background-color .3s" style-hover="background-color:#8C1C26">Agregar</button>
+            </div>
+            <div style="flex:1; display:flex; flex-direction:column; gap:8px; padding:16px 16px 20px">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; column-gap:12px; row-gap:4px">
+                <h3 style="margin:0; font-size:14px; font-weight:600; line-height:1.3"><button onClick="{{ p.onOpen }}" style="padding:0; border:0; background:none; font:inherit; color:inherit; text-align:left">{{ p.name }}</button></h3>
+                <p style="margin:0; display:flex; gap:8px; align-items:baseline; font-size:14px; font-variant-numeric:tabular-nums"><sc-if value="{{ p.hasOld }}" hint-placeholder-val="{{ false }}"><s style="font-size:12px; color:#6B665E">{{ p.old }}</s></sc-if><span>{{ p.price }}</span></p>
+              </div>
+              <p style="margin:0; font-size:12px; color:#6B665E">{{ p.sub }}</p>
+              <div style="margin-top:auto; padding-top:8px; display:flex; gap:4px; margin-left:-5px">
+                <sc-for list="{{ p.swatches }}" as="s" hint-placeholder-count="2">
+                  <button onClick="{{ s.onClick }}" aria-label="{{ s.label }}" aria-pressed="{{ s.pressed }}" style="width:26px; height:26px; padding:0; border-radius:50%; border:1px solid {{ s.ring }}; background:transparent; display:flex; align-items:center; justify-content:center"><span style="width:14px; height:14px; border-radius:50%; background:{{ s.hex }}; box-shadow:inset 0 0 0 1px rgba(18,18,18,.14)"></span></button>
+                </sc-for>
+              </div>
+            </div>
+          </article>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="catalogo" data-section="" style="padding:0 0 var(--sec,120px); background:#F3EDE2">
+    <div style="max-width:1280px; margin:0 auto; padding:var(--sec,120px) var(--m,32px) 0; box-sizing:content-box; display:grid; grid-template-columns:repeat(var(--cols,12),minmax(0,1fr)); column-gap:var(--gut,24px); row-gap:24px; align-items:end; border-top:0">
+      <div style="grid-column:1 / -1; height:1px; background:#D9D2C4; margin-top:calc(var(--sec,120px) * -1); margin-bottom:var(--sec,120px)"></div>
+      <div data-reveal="" style="grid-column:var(--g-sec-title,1 / span 6)">
+        <p style="margin:0 0 16px; display:flex; align-items:center; gap:12px; font-size:11px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:#6B665E"><span aria-hidden="true" style="width:24px; height:2px; background:#1E6B47"></span>Catálogo</p>
+        <h2 style="margin:0; font-family:'Bodoni Moda',serif; font-weight:400; font-size:clamp(36px,4.4vw,64px); line-height:1.02; letter-spacing:-.02em">Todo el catálogo</h2>
+      </div>
+      <p data-reveal="" style="grid-column:var(--g-sec-link,11 / span 2); justify-self:var(--link-js,end); margin:0; font-size:13px; color:#6B665E; white-space:nowrap; padding:6px 0">{{ resultText }}</p>
+      <div data-reveal="" data-hscroll="" role="toolbar" aria-label="Filtrar por categoría" style="grid-column:var(--g-filters,1 / span 9); display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; margin-top:24px">
+        <sc-for list="{{ filters }}" as="f" hint-placeholder-count="6">
+          <button onClick="{{ f.onClick }}" aria-pressed="{{ f.pressed }}" style="flex:0 0 auto; height:48px; padding:0 20px; border-radius:2px; border:1px solid {{ f.border }}; background:{{ f.bg }}; color:{{ f.fg }}; font-size:13px; font-weight:500; display:flex; align-items:center; gap:8px; transition:background-color .3s, color .3s, border-color .3s" style-hover="border-color:#121212">{{ f.label }}<span style="font-size:10px; opacity:.6; font-variant-numeric:tabular-nums">{{ f.count }}</span></button>
+        </sc-for>
+      </div>
+      <label data-reveal="" style="grid-column:var(--g-sort,10 / span 3); position:relative; display:flex; align-items:center; gap:12px; height:48px; padding:0 40px 0 16px; border:1px solid #121212; border-radius:2px">
+        <span style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:#6B665E; white-space:nowrap">Ordenar</span>
+        <select value="{{ sort }}" onChange="{{ onSort }}" aria-label="Ordenar productos" style="appearance:none; -webkit-appearance:none; flex:1; min-width:0; height:46px; border:0; background:transparent; font-family:Manrope,sans-serif; font-size:13px; font-weight:500; color:#121212; outline:none">
+          <option value="rel">Relevancia</option>
+          <option value="asc">Menor precio</option>
+          <option value="desc">Mayor precio</option>
+        </select>
+        <span aria-hidden="true" style="position:absolute; right:18px; top:19px; width:7px; height:7px; border-right:1.5px solid #121212; border-bottom:1.5px solid #121212; transform:rotate(45deg); pointer-events:none"></span>
+      </label>
+    </div>
+    <div ref="{{ catRef }}" style="max-width:1280px; margin:48px auto 0; padding:0 var(--m,32px); box-sizing:content-box; display:grid; grid-template-columns:repeat(var(--cols,12),minmax(0,1fr)); column-gap:var(--gut,24px); row-gap:40px">
+      <sc-for list="{{ catalog }}" as="p" hint-placeholder-count="8">
+        <div style="grid-column:var(--g-card,span 3); display:flex">
+          <article data-card="" data-cursor="Ver" onMouseEnter="{{ p.onEnter }}" onMouseLeave="{{ p.onLeave }}" onFocus="{{ p.onEnter }}" onBlur="{{ p.onLeave }}" style="flex:1; display:flex; flex-direction:column; background:#FBF9F5; transition:transform .5s cubic-bezier(.22,1,.36,1), box-shadow .5s cubic-bezier(.22,1,.36,1)" style-hover="transform:translateY(-4px); box-shadow:0 24px 48px -28px rgba(18,18,18,.35)">
+            <div onClick="{{ p.onOpen }}" style="position:relative; aspect-ratio:4 / 5; overflow:hidden">
+              <img data-img="" src="{{ p.front }}" alt="{{ p.alt }}" loading="lazy" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; opacity:{{ p.frontOp }}; transform:scale({{ p.imgScale }}); transition:opacity .5s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1)">
+              <img src="{{ p.back }}" alt="" aria-hidden="true" loading="lazy" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; opacity:{{ p.backOp }}; transform:scale({{ p.imgScale }}); transition:opacity .5s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1)">
+              <sc-if value="{{ p.isNew }}" hint-placeholder-val="{{ false }}"><span style="position:absolute; top:16px; left:16px; height:24px; padding:0 10px; display:flex; align-items:center; background:#2F6DB5; color:#fff; font-size:10px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; border-radius:2px">Nuevo</span></sc-if>
+              <sc-if value="{{ p.isSale }}" hint-placeholder-val="{{ false }}"><span style="position:absolute; top:16px; left:16px; height:24px; padding:0 10px; display:flex; align-items:center; background:#A8232F; color:#fff; font-size:10px; font-weight:700; letter-spacing:.12em; border-radius:2px">-20%</span></sc-if>
+              <button onClick="{{ p.onAdd }}" aria-label="{{ p.addAria }}" style="position:absolute; left:16px; right:16px; bottom:16px; height:48px; border:0; border-radius:2px; background:#A8232F; color:#fff; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; opacity:{{ p.addOp }}; transform:translateY({{ p.addY }}); transition:opacity .4s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1), background-color .3s" style-hover="background-color:#8C1C26">Agregar</button>
+            </div>
+            <div style="flex:1; display:flex; flex-direction:column; gap:8px; padding:16px 16px 20px">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; column-gap:12px; row-gap:4px">
+                <h3 style="margin:0; font-size:14px; font-weight:600; line-height:1.3"><button onClick="{{ p.onOpen }}" style="padding:0; border:0; background:none; font:inherit; color:inherit; text-align:left">{{ p.name }}</button></h3>
+                <p style="margin:0; display:flex; gap:8px; align-items:baseline; font-size:14px; font-variant-numeric:tabular-nums"><sc-if value="{{ p.hasOld }}" hint-placeholder-val="{{ false }}"><s style="font-size:12px; color:#6B665E">{{ p.old }}</s></sc-if><span>{{ p.price }}</span></p>
+              </div>
+              <p style="margin:0; font-size:12px; color:#6B665E">{{ p.sub }}</p>
+              <div style="margin-top:auto; padding-top:8px; display:flex; gap:4px; margin-left:-5px">
+                <sc-for list="{{ p.swatches }}" as="s" hint-placeholder-count="2">
+                  <button onClick="{{ s.onClick }}" aria-label="{{ s.label }}" aria-pressed="{{ s.pressed }}" style="width:26px; height:26px; padding:0; border-radius:50%; border:1px solid {{ s.ring }}; background:transparent; display:flex; align-items:center; justify-content:center"><span style="width:14px; height:14px; border-radius:50%; background:{{ s.hex }}; box-shadow:inset 0 0 0 1px rgba(18,18,18,.14)"></span></button>
+                </sc-for>
+              </div>
+            </div>
+          </article>
+        </div>
+      </sc-for>
+      <sc-if value="{{ catEmpty }}" hint-placeholder-val="{{ false }}">
+        <div style="grid-column:1 / -1; padding:48px 0; display:flex; flex-direction:column; gap:16px; align-items:flex-start">
+          <p style="margin:0; font-family:'Bodoni Moda',serif; font-size:32px">Sin resultados</p>
+          <p style="margin:0; font-size:14px; color:#6B665E">No encontramos prendas para “{{ query }}”.</p>
+          <button onClick="{{ clearQuery }}" style="height:48px; padding:0 28px; border:1px solid #121212; border-radius:2px; background:transparent; color:#121212; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase">Limpiar búsqueda</button>
+        </div>
+      </sc-if>
+    </div>
+    <sc-if value="{{ canLoadMore }}" hint-placeholder-val="{{ true }}">
+      <div style="max-width:1280px; margin:64px auto 0; padding:0 var(--m,32px); box-sizing:content-box; display:grid; grid-template-columns:repeat(var(--cols,12),minmax(0,1fr)); column-gap:var(--gut,24px)">
+        <button onClick="{{ loadMore }}" data-magnetic="" style="grid-column:var(--g-more,5 / span 4); height:48px; border:1px solid #121212; border-radius:2px; background:transparent; color:#121212; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; transition:background-color .3s, color .3s" style-hover="background-color:#121212; color:#F3EDE2">Cargar más</button>
+      </div>
+    </sc-if>
+  </section>
+
+  <section id="nosotros" data-section="" data-nav-dark="" style="background:#121212; color:#F3EDE2; padding:var(--sec,120px) 0; overflow:hidden">
+    <div style="max-width:1280px; margin:0 auto; padding:0 var(--m,32px); box-sizing:content-box; display:grid; grid-template-columns:repeat(var(--cols,12),minmax(0,1fr)); column-gap:var(--gut,24px); row-gap:56px; align-items:center">
+      <div data-reveal="clip" style="grid-column:var(--g-about-img,1 / span 6); position:relative; aspect-ratio:4 / 5; border-radius:1000px 1000px 2px 2px; overflow:hidden; background:#2A2622">
+        <div ref="{{ parRef }}" style="position:absolute; left:0; right:0; top:-8%; bottom:-8%; will-change:transform">
+          <image-slot id="chi-siamo-taller" shape="rect" placeholder="Foto del taller o la boutique (arrastrá una imagen)" style="display:block; width:100%; height:100%"></image-slot>
+        </div>
+      </div>
+      <div style="grid-column:var(--g-about-text,8 / span 5); display:flex; flex-direction:column; gap:24px">
+        <p data-reveal="" style="margin:0; display:flex; align-items:center; gap:12px; font-size:11px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:#A39D92"><span aria-hidden="true" style="width:24px; height:2px; background:#6FB58C"></span>Quiénes somos</p>
+        <h2 data-reveal="" style="margin:0; font-family:'Bodoni Moda',serif; font-weight:400; font-size:clamp(36px,4vw,60px); line-height:1.04; letter-spacing:-.02em; text-wrap:balance">Diseñado por nosotros, <em>pensado para vos</em></h2>
+        <p data-reveal="" style="margin:0; font-size:15px; line-height:1.7; color:#CFC8BB; text-wrap:pretty">Todo en NAZIONALE lo diseñamos nosotros, pensando en prendas que se puedan usar día a día: que queden bien, sean cómodas, lindas y baratas.</p>
+        <p data-reveal="" style="margin:0; font-size:15px; line-height:1.7; color:#CFC8BB; text-wrap:pretty">Creemos en prendas que se usan todos los días y mejoran con el tiempo: fibras naturales, cortes precisos y una paleta que no pasa de moda. Menos piezas, mejor hechas.</p>
+        <ol style="list-style:none; margin:24px 0 0; padding:0; border-bottom:1px solid rgba(243,237,226,.16)">
+          <li data-reveal="" style="display:grid; grid-template-columns:40px minmax(0,1fr) auto; column-gap:16px; row-gap:4px; align-items:baseline; padding:24px 0; border-top:1px solid rgba(243,237,226,.16)">
+            <span style="font-size:11px; font-weight:600; letter-spacing:.16em; color:#6FB58C">01</span>
+            <span style="font-family:'Bodoni Moda',serif; font-size:26px; font-style:italic">Materiales</span>
+            <span style="font-family:'Bodoni Moda',serif; font-size:44px; line-height:1; font-variant-numeric:tabular-nums"><span data-count="100">100</span>%</span>
+            <span style="grid-column:2 / -1; font-size:14px; line-height:1.6; color:#A39D92">Fibras naturales: algodón pima, lino y lana merino.</span>
+          </li>
+          <li data-reveal="" style="display:grid; grid-template-columns:40px minmax(0,1fr) auto; column-gap:16px; row-gap:4px; align-items:baseline; padding:24px 0; border-top:1px solid rgba(243,237,226,.16)">
+            <span style="font-size:11px; font-weight:600; letter-spacing:.16em; color:#6FB58C">02</span>
+            <span style="font-family:'Bodoni Moda',serif; font-size:26px; font-style:italic">Corte</span>
+            <span style="font-family:'Bodoni Moda',serif; font-size:44px; line-height:1; font-variant-numeric:tabular-nums"><span data-count="24">24</span></span>
+            <span style="grid-column:2 / -1; font-size:14px; line-height:1.6; color:#A39D92">Medidas en cada molde, ajustadas a mano en el taller.</span>
+          </li>
+          <li data-reveal="" style="display:grid; grid-template-columns:40px minmax(0,1fr) auto; column-gap:16px; row-gap:4px; align-items:baseline; padding:24px 0; border-top:1px solid rgba(243,237,226,.16)">
+            <span style="font-size:11px; font-weight:600; letter-spacing:.16em; color:#6FB58C">03</span>
+            <span style="font-family:'Bodoni Moda',serif; font-size:26px; font-style:italic">Origen</span>
+            <span style="font-family:'Bodoni Moda',serif; font-size:44px; line-height:1; font-variant-numeric:tabular-nums"><span data-count="100">100</span><span style="font-size:20px; margin-left:4px">km</span></span>
+            <span style="grid-column:2 / -1; font-size:14px; line-height:1.6; color:#A39D92">Todo se produce a menos de 100 km de nuestro estudio.</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contacto" data-nav-dark="" style="background:#121212; color:#F3EDE2; padding:var(--sec,120px) 0 32px; border-top:1px solid rgba(243,237,226,.12)">
+  <div style="max-width:1280px; margin:0 auto; padding:0 var(--m,32px); box-sizing:content-box; display:grid; grid-template-columns:repeat(var(--cols,12),minmax(0,1fr)); column-gap:var(--gut,24px); row-gap:48px">
+    <nav aria-label="Tienda" style="grid-column:var(--g-fcol,span 2)">
+      <p style="margin:0 0 20px; font-size:11px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:#A39D92">Tienda</p>
+      <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; font-size:14px">
+        <li><a href="#catalogo" style-hover="opacity:.65">Remeras</a></li><li><a href="#catalogo" style-hover="opacity:.65">Botines</a></li><li><a href="#catalogo" style-hover="opacity:.65">Buzos</a></li><li><a href="#catalogo" style-hover="opacity:.65">Camisas</a></li><li><a href="#catalogo" style-hover="opacity:.65">Pantalones</a></li><li><a href="#catalogo" style-hover="opacity:.65">Accesorios</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Marca" style="grid-column:var(--g-fcol,span 2)">
+      <p style="margin:0 0 20px; font-size:11px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:#A39D92">Marca</p>
+      <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; font-size:14px">
+        <li><a href="#nosotros" style-hover="opacity:.65">Nosotros</a></li><li><a href="#nosotros" style-hover="opacity:.65">Talleres</a></li><li><a href="#nosotros" style-hover="opacity:.65">Sostenibilidad</a></li><li><a href="#contacto" style-hover="opacity:.65">Prensa</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Ayuda" style="grid-column:var(--g-fcol,span 2)">
+      <p style="margin:0 0 20px; font-size:11px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:#A39D92">Ayuda</p>
+      <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; font-size:14px">
+        <li><a href="#contacto" style-hover="opacity:.65">Envíos</a></li><li><a href="#contacto" style-hover="opacity:.65">Cambios</a></li><li><a href="#contacto" style-hover="opacity:.65">Guía de talles</a></li><li><a href="#contacto" style-hover="opacity:.65">Preguntas</a></li>
+      </ul>
+    </nav>
+    <div style="grid-column:var(--g-fcol,span 2)">
+      <p style="margin:0 0 20px; font-size:11px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:#A39D92">Contacto</p>
+      <address style="font-style:normal; display:flex; flex-direction:column; gap:12px; font-size:14px; line-height:1.5">
+        <a href="mailto:hola@nazionale.com.ar" style-hover="opacity:.65">hola@nazionale.com.ar</a>
+        <a href="tel:+543514002027" style-hover="opacity:.65">+54 351 400 2027</a>
+        <span style="color:#A39D92">Belgrano 750, Güemes<br>Córdoba Capital<br>Lun a sáb, 10 a 20 h</span>
+      </address>
+    </div>
+    <div style="grid-column:var(--g-news,9 / span 4); display:flex; flex-direction:column; gap:16px">
+      <p style="margin:0; font-size:11px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:#A39D92">Newsletter</p>
+      <p style="margin:0; font-family:'Bodoni Moda',serif; font-size:26px; line-height:1.2">Novedades del taller, una vez al mes.</p>
+      <sc-if value="{{ nlForm }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ onNewsletter }}" style="display:flex; gap:8px; margin-top:8px">
+          <input type="email" required="" placeholder="Tu email" aria-label="Email para el newsletter" style="flex:1; min-width:0; height:48px; padding:0 16px; border:1px solid rgba(243,237,226,.3); border-radius:2px; background:transparent; color:#F3EDE2; font-family:Manrope,sans-serif; font-size:14px; outline-offset:2px">
+          <button type="submit" data-magnetic="" style="height:48px; padding:0 24px; border:0; border-radius:2px; background:#A8232F; color:#fff; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; transition:background-color .3s" style-hover="background-color:#8C1C26">Suscribirme</button>
+        </form>
+      </sc-if>
+      <sc-if value="{{ nlDone }}" hint-placeholder-val="{{ false }}">
+        <p role="status" style="margin:8px 0 0; height:48px; display:flex; align-items:center; font-size:14px; color:#CFC8BB">¡Gracias! Te escribimos pronto.</p>
+      </sc-if>
+    </div>
+
+    <div ref="{{ wordRef }}" aria-hidden="true" style="grid-column:1 / -1; margin-top:48px; font-family:'Bodoni Moda',serif; font-weight:400; font-size:clamp(56px,14.4vw,206px); line-height:.8; letter-spacing:-.01em; white-space:nowrap; overflow:hidden"><span style="display:inline-block">NAZIONALE</span></div>
+
+    <div style="grid-column:var(--g-fb1,1 / span 4); display:flex; flex-direction:column; gap:12px">
+      <p style="margin:0; font-family:'Bodoni Moda',serif; font-style:italic; font-size:22px">Hecho con cuidado</p>
+      <div style="display:flex; gap:24px; font-size:13px">
+        <a href="https://instagram.com" target="_blank" rel="noopener" style-hover="opacity:.65">Instagram</a>
+        <a href="https://pinterest.com" target="_blank" rel="noopener" style-hover="opacity:.65">Pinterest</a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener" style-hover="opacity:.65">TikTok</a>
+      </div>
+    </div>
+    <div style="grid-column:var(--g-fb2,5 / span 5); display:flex; flex-direction:column; gap:12px">
+      <p style="margin:0; font-size:11px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:#A39D92">Medios de pago</p>
+      <ul aria-label="Medios de pago" style="list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px">
+        <li style="height:32px; padding:0 12px; display:flex; align-items:center; border:1px solid rgba(243,237,226,.24); border-radius:2px; font-size:11px; font-weight:600; letter-spacing:.06em">VISA</li>
+        <li style="height:32px; padding:0 12px; display:flex; align-items:center; border:1px solid rgba(243,237,226,.24); border-radius:2px; font-size:11px; font-weight:600; letter-spacing:.06em">Mastercard</li>
+        <li style="height:32px; padding:0 12px; display:flex; align-items:center; border:1px solid rgba(243,237,226,.24); border-radius:2px; font-size:11px; font-weight:600; letter-spacing:.06em">AMEX</li>
+        <li style="height:32px; padding:0 12px; display:flex; align-items:center; border:1px solid rgba(243,237,226,.24); border-radius:2px; font-size:11px; font-weight:600; letter-spacing:.06em">Mercado Pago</li>
+        <li style="height:32px; padding:0 12px; display:flex; align-items:center; border:1px solid rgba(243,237,226,.24); border-radius:2px; font-size:11px; font-weight:600; letter-spacing:.06em">Transferencia</li>
+      </ul>
+    </div>
+    <div style="grid-column:var(--g-fb3,10 / span 3); display:flex; justify-content:var(--fb3-js,flex-end); align-items:flex-start">
+      <a href="#inicio" data-magnetic="" style="height:48px; padding:0 20px; display:inline-flex; align-items:center; gap:12px; border:1px solid rgba(243,237,226,.4); border-radius:2px; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; transition:background-color .3s, color .3s" style-hover="background-color:#F3EDE2; color:#121212">Volver arriba <span aria-hidden="true">↑</span></a>
+    </div>
+    <p style="grid-column:1 / -1; margin:0; padding-top:24px; border-top:1px solid rgba(243,237,226,.12); display:flex; flex-wrap:wrap; column-gap:24px; row-gap:8px; font-size:12px; color:#A39D92">
+      <span>© 2026 NAZIONALE · Córdoba, Argentina</span>
+      <a href="#contacto" style-hover="color:#F3EDE2">Términos y condiciones</a>
+      <a href="#contacto" style-hover="color:#F3EDE2">Privacidad</a>
+      <a href="#contacto" style-hover="color:#F3EDE2">Defensa del consumidor</a>
+      <a href="#contacto" style-hover="color:#F3EDE2">Botón de arrepentimiento</a>
+    </p>
+  </div>
+</footer>
+
+<div role="dialog" aria-modal="true" aria-labelledby="qv-title" aria-hidden="{{ qvHidden }}" style="position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center; padding:var(--qv-pad,32px); visibility:{{ qvVis }}; transition:visibility .5s">
+  <div onClick="{{ closeQv }}" style="position:absolute; inset:0; background:rgba(18,18,18,.5); opacity:{{ qvO }}; transition:opacity .5s cubic-bezier(.22,1,.36,1)"></div>
+  <div style="position:relative; width:100%; max-width:1120px; max-height:100%; overflow:auto; background:#FBF9F5; border-radius:2px; display:grid; grid-template-columns:var(--qv-cols,minmax(0,7fr) minmax(0,5fr)); opacity:{{ qvO }}; transform:{{ qvT }}; transition:opacity .5s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1)">
+    <div style="position:relative; background:#F3EDE2; min-height:var(--qv-img-h,620px)">
+      <img ref="{{ qvImgRef }}" src="{{ qvImg }}" alt="{{ qvAlt }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover">
+      <div style="position:absolute; left:24px; bottom:24px; display:flex; gap:8px">
+        <sc-for list="{{ qvViews }}" as="v" hint-placeholder-count="2">
+          <button onClick="{{ v.onClick }}" aria-pressed="{{ v.pressed }}" style="height:36px; padding:0 14px; border:1px solid {{ v.border }}; border-radius:2px; background:transparent; color:#121212; font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase">{{ v.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="position:relative; padding:48px 40px 40px; display:flex; flex-direction:column; gap:24px">
+      <button ref="{{ qvCloseRef }}" onClick="{{ closeQv }}" aria-label="Cerrar vista rápida" style="position:absolute; top:12px; right:12px; width:44px; height:44px; border:0; background:transparent; padding:0">
+        <span style="position:absolute; left:13px; top:21px; width:18px; height:1.5px; background:#121212; transform:rotate(45deg)"></span><span style="position:absolute; left:13px; top:21px; width:18px; height:1.5px; background:#121212; transform:rotate(-45deg)"></span>
+      </button>
+      <div style="display:flex; flex-direction:column; gap:12px">
+        <p style="margin:0; font-size:11px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:#6B665E">{{ qvCat }}</p>
+        <h2 id="qv-title" style="margin:0; font-family:'Bodoni Moda',serif; font-weight:400; font-size:40px; line-height:1.05; letter-spacing:-.015em">{{ qvName }}</h2>
+        <p style="margin:0; display:flex; gap:12px; align-items:baseline; font-size:18px; font-variant-numeric:tabular-nums"><sc-if value="{{ qvHasOld }}" hint-placeholder-val="{{ false }}"><s style="font-size:14px; color:#6B665E">{{ qvOld }}</s></sc-if><span>{{ qvPrice }}</span><sc-if value="{{ qvHasOld }}" hint-placeholder-val="{{ false }}"><span style="height:22px; padding:0 8px; display:inline-flex; align-items:center; background:#A8232F; color:#fff; font-size:10px; font-weight:700; border-radius:2px">-20%</span></sc-if></p>
+        <p style="margin:0; font-size:14px; line-height:1.65; color:#6B665E">{{ qvDesc }}</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px">
+        <p style="margin:0; font-size:12px; color:#6B665E"><span style="font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:#121212; font-size:11px">Color</span> · {{ qvColorName }}</p>
+        <div style="display:flex; gap:8px; margin-left:-4px">
+          <sc-for list="{{ qvColors }}" as="s" hint-placeholder-count="2">
+            <button onClick="{{ s.onClick }}" aria-label="{{ s.label }}" aria-pressed="{{ s.pressed }}" style="width:36px; height:36px; padding:0; border-radius:50%; border:1px solid {{ s.ring }}; background:transparent; display:flex; align-items:center; justify-content:center"><span style="width:24px; height:24px; border-radius:50%; background:{{ s.hex }}; box-shadow:inset 0 0 0 1px rgba(18,18,18,.14)"></span></button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px">
+        <p style="margin:0; display:flex; justify-content:space-between; font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase"><span>Talle</span><a href="#contacto" onClick="{{ closeQv }}" style="font-weight:500; letter-spacing:0; text-transform:none; font-size:12px; color:#6B665E; text-decoration:underline">Guía de talles</a></p>
+        <div role="radiogroup" aria-label="Talle" style="display:flex; flex-wrap:wrap; gap:8px">
+          <sc-for list="{{ qvSizes }}" as="z" hint-placeholder-count="4">
+            <button role="radio" aria-checked="{{ z.pressed }}" onClick="{{ z.onClick }}" style="min-width:48px; height:48px; padding:0 14px; border-radius:2px; border:1px solid {{ z.border }}; background:{{ z.bg }}; color:{{ z.fg }}; font-size:13px; font-weight:600; transition:background-color .3s, color .3s">{{ z.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; margin-top:8px">
+        <div style="display:flex; align-items:center; height:48px; border:1px solid #121212; border-radius:2px">
+          <button onClick="{{ qvDec }}" aria-label="Restar uno" style="width:44px; height:46px; border:0; background:transparent; font-size:18px; color:#121212">−</button>
+          <span aria-live="polite" style="min-width:24px; text-align:center; font-size:14px; font-weight:600; font-variant-numeric:tabular-nums">{{ qvQty }}</span>
+          <button onClick="{{ qvInc }}" aria-label="Sumar uno" style="width:44px; height:46px; border:0; background:transparent; font-size:18px; color:#121212">+</button>
+        </div>
+        <button onClick="{{ qvAdd }}" data-magnetic="" style="flex:1; height:48px; border:0; border-radius:2px; background:#A8232F; color:#fff; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; transition:background-color .3s" style-hover="background-color:#8C1C26">Agregar al carrito</button>
+      </div>
+      <ul style="list-style:none; margin:0; padding:16px 0 0; border-top:1px solid #D9D2C4; display:flex; flex-direction:column; gap:8px; font-size:12px; color:#6B665E">
+        <li>Envío gratis en compras desde $ 150.000</li>
+        <li>Cambios sin cargo durante 30 días</li>
+        <li>Confeccionado en Córdoba</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div style="position:fixed; inset:0; z-index:210; visibility:{{ cartVis }}; transition:visibility .6s" aria-hidden="{{ cartHidden }}">
+  <div onClick="{{ closeCart }}" style="position:absolute; inset:0; background:rgba(18,18,18,.45); opacity:{{ cartO }}; transition:opacity .5s cubic-bezier(.22,1,.36,1)"></div>
+  <aside role="dialog" aria-modal="true" aria-labelledby="cart-title" style="position:absolute; top:0; right:0; bottom:0; width:min(460px,100vw); background:#FBF9F5; display:flex; flex-direction:column; transform:translateX({{ cartX }}); transition:transform .6s cubic-bezier(.22,1,.36,1)">
+    <div style="display:flex; align-items:center; justify-content:space-between; height:80px; padding:0 24px 0 32px; border-bottom:1px solid #D9D2C4">
+      <h2 id="cart-title" style="margin:0; font-family:'Bodoni Moda',serif; font-weight:400; font-size:28px">Tu carrito <span style="font-family:Manrope,sans-serif; font-size:13px; color:#6B665E; font-variant-numeric:tabular-nums">({{ cartCount }})</span></h2>
+      <button ref="{{ cartCloseRef }}" onClick="{{ closeCart }}" aria-label="Cerrar carrito" style="position:relative; width:44px; height:44px; border:0; background:transparent; padding:0">
+        <span style="position:absolute; left:13px; top:21px; width:18px; height:1.5px; background:#121212; transform:rotate(45deg)"></span><span style="position:absolute; left:13px; top:21px; width:18px; height:1.5px; background:#121212; transform:rotate(-45deg)"></span>
+      </button>
+    </div>
+    <sc-if value="{{ cartHas }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:20px 32px; border-bottom:1px solid #D9D2C4; display:flex; flex-direction:column; gap:12px">
+        <p style="margin:0; font-size:13px">{{ shipMsg }}</p>
+        <div style="height:2px; background:#D9D2C4; overflow:hidden"><div style="height:100%; background:#1E6B47; transform-origin:0 50%; transform:scaleX({{ shipP }}); transition:transform .6s cubic-bezier(.22,1,.36,1)"></div></div>
+      </div>
+      <ul style="list-style:none; margin:0; padding:0 32px; flex:1; overflow:auto">
+        <sc-for list="{{ cartItems }}" as="c" hint-placeholder-count="2">
+          <li style="display:grid; grid-template-columns:88px minmax(0,1fr) auto; column-gap:16px; padding:24px 0; border-bottom:1px solid #D9D2C4">
+            <div style="width:88px; aspect-ratio:4 / 5; background:#F3EDE2; display:flex; align-items:center; justify-content:center"><img src="{{ c.img }}" alt="{{ c.alt }}" style="width:100%; height:100%; object-fit:cover"></div>
+            <div style="display:flex; flex-direction:column; gap:6px; min-width:0">
+              <p style="margin:0; font-size:14px; font-weight:600">{{ c.name }}</p>
+              <p style="margin:0; font-size:12px; color:#6B665E">{{ c.meta }}</p>
+              <div style="margin-top:auto; display:flex; align-items:center; gap:16px">
+                <div style="display:flex; align-items:center; height:36px; border:1px solid #D9D2C4; border-radius:2px">
+                  <button onClick="{{ c.dec }}" aria-label="Restar uno" style="width:32px; height:34px; border:0; background:transparent; color:#121212">−</button>
+                  <span style="min-width:20px; text-align:center; font-size:13px; font-weight:600; font-variant-numeric:tabular-nums">{{ c.qty }}</span>
+                  <button onClick="{{ c.inc }}" aria-label="Sumar uno" style="width:32px; height:34px; border:0; background:transparent; color:#121212">+</button>
+                </div>
+                <button onClick="{{ c.remove }}" style="padding:4px 0; border:0; background:transparent; font-size:12px; color:#6B665E; text-decoration:underline" style-hover="color:#121212">Quitar</button>
+              </div>
+            </div>
+            <p style="margin:0; font-size:14px; font-variant-numeric:tabular-nums; white-space:nowrap">{{ c.sub }}</p>
+          </li>
+        </sc-for>
+      </ul>
+      <div style="padding:24px 32px 32px; border-top:1px solid #D9D2C4; display:flex; flex-direction:column; gap:12px; background:#FBF9F5">
+        <p style="margin:0; display:flex; justify-content:space-between; font-size:13px; color:#6B665E"><span>Subtotal</span><span style="font-variant-numeric:tabular-nums">{{ subtotal }}</span></p>
+        <p style="margin:0; display:flex; justify-content:space-between; font-size:13px; color:#6B665E"><span>Envío</span><span style="font-variant-numeric:tabular-nums">{{ shipText }}</span></p>
+        <p style="margin:0 0 8px; display:flex; justify-content:space-between; align-items:baseline; font-size:15px; font-weight:600"><span>Total</span><span style="font-family:'Bodoni Moda',serif; font-size:26px; font-weight:400; font-variant-numeric:tabular-nums">{{ total }}</span></p>
+        <button onClick="{{ checkout }}" style="height:48px; border:0; border-radius:2px; background:#A8232F; color:#fff; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; transition:background-color .3s" style-hover="background-color:#8C1C26">Finalizar compra</button>
+        <button onClick="{{ closeCart }}" style="height:40px; border:0; background:transparent; color:#121212; font-size:13px; text-decoration:underline">Seguir comprando</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ cartEmpty }}" hint-placeholder-val="{{ true }}">
+      <div style="flex:1; padding:64px 32px; display:flex; flex-direction:column; justify-content:center; gap:16px">
+        <p style="margin:0; font-size:11px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:#6B665E">Nada por acá</p>
+        <p style="margin:0; font-family:'Bodoni Moda',serif; font-size:36px; line-height:1.1">Tu carrito está vacío</p>
+        <p style="margin:0 0 16px; font-size:14px; line-height:1.6; color:#6B665E; max-width:32ch">Recorré el perchero o el catálogo y agregá tus prendas favoritas.</p>
+        <a href="#catalogo" onClick="{{ closeCart }}" style="align-self:flex-start; height:48px; padding:0 28px; display:inline-flex; align-items:center; border:1px solid #121212; border-radius:2px; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; transition:background-color .3s, color .3s" style-hover="background-color:#121212; color:#F3EDE2">Ver colección</a>
+      </div>
+    </sc-if>
+  </aside>
+</div>
+
+<div role="status" aria-live="polite" style="position:fixed; left:var(--m,32px); bottom:24px; z-index:300; display:flex; align-items:center; gap:16px; padding:12px 20px 12px 12px; max-width:calc(100vw - 40px); background:#121212; color:#F3EDE2; border-radius:2px; box-shadow:0 20px 40px -20px rgba(0,0,0,.5); opacity:{{ toastO }}; transform:translateY({{ toastY }}); transition:opacity .4s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1); pointer-events:{{ toastPE }}">
+  <div style="width:44px; height:52px; background:#F3EDE2; overflow:hidden; display:flex; align-items:center; justify-content:center; flex:0 0 auto"><img src="{{ toastImg }}" alt="" style="width:100%; height:100%; object-fit:cover"></div>
+  <div style="display:flex; flex-direction:column; gap:2px; min-width:0">
+    <span style="font-size:13px; font-weight:600">{{ toastTitle }}</span>
+    <span style="font-size:12px; color:#A39D92">{{ toastMeta }}</span>
+  </div>
+  <button onClick="{{ openCart }}" style="margin-left:8px; height:36px; padding:0 4px; border:0; background:transparent; color:#F3EDE2; font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; text-decoration:underline">Ver carrito</button>
+</div>
+
+<sc-if value="{{ gridOn }}" hint-placeholder-val="{{ false }}">
+  <div aria-hidden="true" style="position:fixed; inset:0; z-index:9000; pointer-events:none">
+    <div style="height:100%; max-width:1280px; margin:0 auto; padding:0 var(--m,32px); box-sizing:content-box; display:grid; grid-template-columns:repeat(var(--cols,12),minmax(0,1fr)); grid-template-rows:100%; grid-auto-rows:0; overflow:hidden; column-gap:var(--gut,24px)">
+      <sc-for list="{{ gridCols }}" as="g" hint-placeholder-count="12"><div style="background:rgba(168,35,47,.08); border-left:1px solid rgba(168,35,47,.3); border-right:1px solid rgba(168,35,47,.3)"></div></sc-for>
+    </div>
+    <span style="position:absolute; right:12px; bottom:12px; padding:6px 10px; background:#121212; color:#F3EDE2; font-size:11px; letter-spacing:.1em">Grilla {{ gridLabel }} · tecla G</span>
+  </div>
+</sc-if>
+
+<div ref="{{ cursorRef }}" aria-hidden="true" style="position:fixed; left:0; top:0; width:84px; height:84px; margin:-42px 0 0 -42px; pointer-events:none; z-index:10000; display:none">
+  <div data-ring="" style="width:100%; height:100%; border-radius:50%; background:#fff; mix-blend-mode:difference; transform:scale(.1); transition:transform .45s cubic-bezier(.22,1,.36,1), background-color .3s; display:flex; align-items:center; justify-content:center">
+    <span data-lab="" style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:#F3EDE2; opacity:0; transition:opacity .3s"></span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { cart: [], cartOpen: false, qv: null, qvOpen: false, qvView: 'front', filter: 'todo', sort: 'rel', showAll: false, query: '', searchOpen: false, menuOpen: false, hoverCard: null, cardColor: {}, rackH: -1, active: 'inicio', toast: null, toastOn: false, gridOn: false, nlDone: false, bp: 'd', touch: false };
+
+  navRef = React.createRef(); rackRef = React.createRef(); barRef = React.createRef(); badgeRef = React.createRef(); cartBtnRef = React.createRef();
+  qvImgRef = React.createRef(); qvCloseRef = React.createRef(); cartCloseRef = React.createRef(); parRef = React.createRef(); wordRef = React.createRef();
+  catRef = React.createRef(); cursorRef = React.createRef(); searchRef = React.createRef();
+
+  EASE = 'cubic-bezier(.22,1,.36,1)';
+  KEY = 'nationale.cart.v1';
+  FREE = 150000; SHIP = 6900;
+  COL = {
+    blanco: { n: 'Blanco', h: '#F4F2EE' }, negro: { n: 'Negro', h: '#1C1C1C' }, crema: { n: 'Crema', h: '#E9E1CF' },
+    rojo: { n: 'Rojo', h: '#A3262A' }, gris: { n: 'Gris melange', h: '#BDBDBB' }, celeste: { n: 'Celeste', h: '#AFCDE6' }, azul: { n: 'Azul marino', h: '#26324F' }
+  };
+  CATS = [['todo', 'Todo'], ['oversize', 'Oversize'], ['clasicas', 'Clásicas'], ['botines', 'Botines']];
+  P = [
+    { id: 'curva', name: 'Remera Curva Sud', cat: 'oversize', price: 42900, tag: 'Nuevo', colors: ['rojo'], photo: 'assets/fotos/curva-frente.jpg', photo2: 'assets/fotos/curva-perfil.jpg', cut: 'assets/rack/rojo-curva-front.png', cutSide: 'assets/rack/rojo-curva-side.png', sub: 'Oversize · Algodón peinado', desc: 'Remera oversize de algodón peinado con estampa frontal y etiqueta tejida en la manga. Hombro caído y cuello acanalado.' },
+    { id: 'calcio', name: 'Remera Il Calcio', cat: 'oversize', price: 42900, colors: ['blanco'], photo: 'assets/fotos/calcio-frente.png', photo2: 'assets/fotos/calcio-perfil.png', cut: 'assets/rack/blanco-calcio-front.png', cutSide: 'assets/rack/blanco-calcio-side.png', sub: 'Oversize · Algodón peinado', desc: 'Remera oversize blanca con estampa bordó. Algodón peinado de alto gramaje que mantiene la forma lavado tras lavado.' },
+    { id: 'squadra', name: 'Remera La Squadra', cat: 'oversize', price: 42900, colors: ['gris'], photo: 'assets/fotos/squadra-frente.jpg', photo2: 'assets/fotos/squadra-perfil.jpg', cut: 'assets/rack/gris-squadra-front.png', cutSide: 'assets/rack/gris-squadra-side.png', sub: 'Oversize · Algodón melange', desc: 'Remera oversize en gris melange con estampa azul marino. Calce amplio y largo justo.' },
+    { id: 'dieci', name: 'Remera Numero Dieci', cat: 'oversize', price: 42900, tag: 'Nuevo', colors: ['celeste'], photo: 'assets/fotos/dieci-frente.jpg', photo2: 'assets/fotos/dieci-perfil.jpg', cut: 'assets/rack/celeste-dieci-front.png', cutSide: 'assets/rack/celeste-dieci-side.png', sub: 'Oversize · Algodón peinado', desc: 'Remera oversize celeste con estampa negra. Un homenaje a la camiseta más pesada de la cancha.' },
+    { id: 'giocatore', name: 'Remera Il Giocatore', cat: 'oversize', price: 34300, old: 42900, tag: '-20%', colors: ['azul'], photo: 'assets/fotos/giocatore-frente.jpg', photo2: 'assets/fotos/giocatore-perfil.jpg', cut: 'assets/rack/azul-giocatore-front.png', cutSide: 'assets/rack/azul-giocatore-side.png', sub: 'Oversize · Algodón peinado', desc: 'Remera oversize azul marino con estampa gris perla. Algodón peinado y costuras reforzadas.' },
+    { id: 'domenica', name: 'Remera Domenica allo Stadio', cat: 'oversize', price: 42900, colors: ['crema'], photo: 'assets/fotos/domenica-frente.jpg', photo2: 'assets/fotos/domenica-perfil.jpg', cut: 'assets/rack/crema-domenica-front.png', cutSide: 'assets/rack/crema-domenica-side.png', sub: 'Oversize · Algodón peinado', desc: 'Remera oversize color crema con estampa bordó en dos líneas. Para los domingos de cancha.' },
+    { id: 'passione', name: 'Remera Passione', cat: 'oversize', price: 42900, colors: ['negro'], photo: 'assets/fotos/passione-frente.jpg', photo2: 'assets/fotos/passione-perfil.jpg', cut: 'assets/rack/negro-passione-front.png', cutSide: 'assets/rack/negro-passione-side.png', sub: 'Oversize · Algodón peinado', desc: 'Remera oversize negra con estampa crema de gran tamaño. Algodón peinado de tacto suave.' },
+    { id: 'nata-blanca', name: 'Nata per il Calcio Blanca', cat: 'clasicas', price: 34900, tag: 'Nuevo', colors: ['blanco'], photo: 'assets/fotos/nata-blanca.jpg', sub: 'Calce regular · Algodón 100%', desc: 'Remera de calce regular con estampa frontal en azul y dorado. Algodón 100% peinado.' },
+    { id: 'nata-negra', name: 'Nata per il Calcio Negra', cat: 'clasicas', price: 34900, colors: ['negro'], photo: 'assets/fotos/nata-negra.jpg', sub: 'Calce regular · Algodón 100%', desc: 'Remera negra de calce regular con escudo, pelota y laureles estampados al frente.' },
+    { id: 'nata-mini', name: 'Nata per il Calcio Mini', cat: 'clasicas', price: 32900, colors: ['crema'], photo: 'assets/fotos/nata-mini.jpg', sub: 'Calce regular · Algodón 100%', desc: 'Remera crema con logo chico en el pecho. La versión más sobria de la colección.' },
+    { id: 'botin-nero', name: 'Botín Stadio Nero', cat: 'botines', price: 54900, tag: 'Nuevo', colors: ['negro'], sizes: ['38', '39', '40', '41', '42', '43'], photo: 'data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22%23F3EDE2%22%2F%3E%3Cpath%20d%3D%22M78%20150%20L78%2072%20Q78%2062%2088%2062%20L128%2062%20Q138%2062%20138%2072%20L138%20128%20L188%20150%20Q200%20155%20200%20167%20L200%20178%20Q200%20184%20194%20184%20L62%20184%20Q56%20184%2056%20178%20L56%20162%20Q56%20154%2064%20151%20Z%22%20fill%3D%22%231C1C1C%22%2F%3E%3Crect%20x%3D%2256%22%20y%3D%22178%22%20width%3D%22144%22%20height%3D%2210%22%20rx%3D%222%22%20fill%3D%22%23A8232F%22%2F%3E%3Crect%20x%3D%2278%22%20y%3D%2272%22%20width%3D%2260%22%20height%3D%2210%22%20fill%3D%22%23F3EDE2%22%20opacity%3D%22.5%22%2F%3E%3C%2Fsvg%3E', sub: 'Cuero sintético · Suela antideslizante', desc: 'Botín de cuero sintético negro con suela antideslizante y cordones reforzados. Pensado para el día a día dentro y fuera de la cancha.' },
+    { id: 'botin-crema', name: 'Botín Stadio Crema', cat: 'botines', price: 54900, colors: ['crema'], sizes: ['38', '39', '40', '41', '42', '43'], photo: 'data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22%23F3EDE2%22%2F%3E%3Cpath%20d%3D%22M78%20150%20L78%2072%20Q78%2062%2088%2062%20L128%2062%20Q138%2062%20138%2072%20L138%20128%20L188%20150%20Q200%20155%20200%20167%20L200%20178%20Q200%20184%20194%20184%20L62%20184%20Q56%20184%2056%20178%20L56%20162%20Q56%20154%2064%20151%20Z%22%20fill%3D%22%23E9E1CF%22%2F%3E%3Crect%20x%3D%2256%22%20y%3D%22178%22%20width%3D%22144%22%20height%3D%2210%22%20rx%3D%222%22%20fill%3D%22%23A8232F%22%2F%3E%3Crect%20x%3D%2278%22%20y%3D%2272%22%20width%3D%2260%22%20height%3D%2210%22%20fill%3D%22%23121212%22%20opacity%3D%22.35%22%2F%3E%3C%2Fsvg%3E', sub: 'Cuero sintético · Suela antideslizante', desc: 'Botín de cuero sintético color crema con detalles en bordó y suela antideslizante. Calce cómodo para todo el día.' }
+  ];
+  FEATURED = ['curva', 'dieci', 'domenica', 'nata-blanca'];
+  RACK = ['calcio', 'rojo', 'squadra', 'dieci', 'giocatore', 'domenica', 'passione'].map(x => x === 'rojo' ? 'curva' : x);
+  SECTIONS = [['inicio', 'Inicio'], ['destacados', 'Destacados'], ['catalogo', 'Catálogo'], ['nosotros', 'Nosotros']];
+  BPV = {
+    d: { '--cols': '12', '--m': '32px', '--gut': '24px', '--sec': '120px', '--g-logo': '1 / span 3', '--g-links': '4 / span 6', '--g-actions': '10 / span 3', '--show-links': 'flex', '--show-burger': 'none', '--g-hero-title': '1 / span 8', '--g-hero-side': '9 / span 4', '--g-cap-l': '1 / span 6', '--g-cap-r': '7 / span 6', '--cap-ta': 'right', '--g-sec-title': '1 / span 6', '--g-sec-link': '11 / span 2', '--link-js': 'end', '--g-card': 'span 3', '--g-filters': '1 / span 9', '--g-sort': '10 / span 3', '--g-more': '5 / span 4', '--g-about-img': '1 / span 6', '--g-about-text': '8 / span 5', '--g-fcol': 'span 2', '--g-news': '9 / span 4', '--g-fb1': '1 / span 4', '--g-fb2': '5 / span 5', '--g-fb3': '10 / span 3', '--fb3-js': 'flex-end', '--qv-cols': 'minmax(0,7fr) minmax(0,5fr)', '--qv-pad': '32px', '--qv-img-h': '620px', '--hero-top': '56px' },
+    t: { '--cols': '8', '--m': '32px', '--gut': '24px', '--sec': '96px', '--g-logo': '1 / span 4', '--g-links': '1 / span 1', '--g-actions': '5 / span 4', '--show-links': 'none', '--show-burger': 'flex', '--g-hero-title': '1 / -1', '--g-hero-side': '1 / span 6', '--g-cap-l': '1 / span 4', '--g-cap-r': '5 / span 4', '--cap-ta': 'right', '--g-sec-title': '1 / span 6', '--g-sec-link': '7 / span 2', '--link-js': 'end', '--g-card': 'span 4', '--g-filters': '1 / -1', '--g-sort': '1 / span 4', '--g-more': '3 / span 4', '--g-about-img': '1 / span 4', '--g-about-text': '5 / span 4', '--g-fcol': 'span 2', '--g-news': '1 / span 6', '--g-fb1': '1 / span 4', '--g-fb2': '5 / span 4', '--g-fb3': '1 / -1', '--fb3-js': 'flex-start', '--qv-cols': 'minmax(0,1fr) minmax(0,1fr)', '--qv-pad': '24px', '--qv-img-h': '520px', '--hero-top': '48px' },
+    m: { '--cols': '4', '--m': '20px', '--gut': '16px', '--sec': '72px', '--g-logo': '1 / span 3', '--g-links': '1 / span 1', '--g-actions': '4 / span 1', '--show-links': 'none', '--show-burger': 'flex', '--g-hero-title': '1 / -1', '--g-hero-side': '1 / -1', '--g-cap-l': '1 / -1', '--g-cap-r': '1 / -1', '--cap-ta': 'left', '--g-sec-title': '1 / -1', '--g-sec-link': '1 / -1', '--link-js': 'start', '--g-card': 'span 2', '--g-filters': '1 / -1', '--g-sort': '1 / -1', '--g-more': '1 / -1', '--g-about-img': '1 / -1', '--g-about-text': '1 / -1', '--g-fcol': 'span 2', '--g-news': '1 / -1', '--g-fb1': '1 / -1', '--g-fb2': '1 / -1', '--g-fb3': '1 / -1', '--fb3-js': 'flex-start', '--qv-cols': 'minmax(0,1fr)', '--qv-pad': '0px', '--qv-img-h': '400px', '--hero-top': '32px' }
+  };
+
+  _svg = {};
+  fmt(n) { return '$ ' + Math.round(n).toLocaleString('es-AR'); }
+  prod(id) { return this.P.find(p => p.id === id); }
+  sizes(p) { return p.sizes || ['S', 'M', 'L', 'XL']; }
+  catLabel(k) { const c = this.CATS.find(c => c[0] === k); return c ? c[1] : ''; }
+  img(p, c, view) { return view === 'back' ? (p.photo2 || p.photo) : p.photo; }
+
+  componentDidMount() {
+    this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try { const s = JSON.parse(localStorage.getItem(this.KEY) || '[]'); if (Array.isArray(s)) this.setState({ cart: s.filter(i => i && this.prod(i.id) && i.qty > 0) }); } catch (e) {}
+    this.applyBp();
+    window.addEventListener('resize', this.applyBp);
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('keydown', this.onKey);
+    this.initRack(); this.initCursor(); this.initReveal(); this.initCounters();
+    this.updateScroll();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { this.fitWord(); this.measureRack(); });
+    this._last = performance.now(); this._raf = requestAnimationFrame(this.tick);
+  }
+  componentWillUnmount() {
+    cancelAnimationFrame(this._raf);
+    window.removeEventListener('resize', this.applyBp); window.removeEventListener('scroll', this.onScroll); window.removeEventListener('keydown', this.onKey);
+    window.removeEventListener('pointermove', this.onPM); document.removeEventListener('pointerover', this.onPO);
+    if (this._io) this._io.disconnect(); if (this._cio) this._cio.disconnect(); if (this._hio) this._hio.disconnect();
+    document.documentElement.removeAttribute('data-cursor-on'); document.documentElement.style.overflow = '';
+  }
+  componentDidUpdate(pp, ps) {
+    const s = this.state, lock = s.cartOpen || s.qvOpen || s.menuOpen;
+    document.documentElement.style.overflow = lock ? 'hidden' : '';
+    if (s.qvOpen && !ps.qvOpen) setTimeout(() => this.qvCloseRef.current && this.qvCloseRef.current.focus({ preventScroll: true }), 80);
+    if (s.cartOpen && !ps.cartOpen) setTimeout(() => this.cartCloseRef.current && this.cartCloseRef.current.focus({ preventScroll: true }), 80);
+    if (s.searchOpen && !ps.searchOpen) setTimeout(() => this.searchRef.current && this.searchRef.current.focus(), 30);
+    if (s.gridOn !== ps.gridOn || s.bp !== ps.bp) this.fitWord();
+  }
+
+  applyBp = () => {
+    const w = window.innerWidth, bp = w < 768 ? 'm' : w < 1024 ? 't' : 'd';
+    const touch = w < 768 || window.matchMedia('(hover: none)').matches;
+    const root = document.documentElement, V = this.BPV[bp];
+    Object.keys(V).forEach(k => root.style.setProperty(k, V[k]));
+    const R = touch ? { '--rack-ov': 'auto', '--rack-ovy': 'hidden', '--rack-jc': 'flex-start', '--slot-w': 'clamp(150px,40vw,230px)', '--rack-pad': 'calc(50vw - clamp(150px,40vw,230px) / 2)' }
+      : { '--rack-ov': 'visible', '--rack-ovy': 'visible', '--rack-jc': 'space-evenly', '--slot-w': 'clamp(96px,11vw,170px)', '--rack-pad': '24px' };
+    Object.keys(R).forEach(k => root.style.setProperty(k, R[k]));
+    this.bpNow = bp; this.touchMode = touch;
+    if (bp !== this.state.bp || touch !== this.state.touch) this.setState({ bp, touch });
+    this._compact = null; this.updateScroll();
+    this.measureRack(); this.fitWord();
+  };
+
+  fitWord() {
+    const el = this.wordRef.current; if (!el) return; const sp = el.firstChild; if (!sp) return;
+    el.style.fontSize = '100px'; const w = sp.offsetWidth, cw = el.clientWidth;
+    if (w && cw) el.style.fontSize = (100 * cw / w * 0.995).toFixed(2) + 'px';
+  }
+
+  onScroll = () => { if (this._sTick) return; this._sTick = true; requestAnimationFrame(() => { this._sTick = false; this.updateScroll(); }); };
+  updateScroll() {
+    const nav = this.navRef.current; if (!nav) return;
+    const y = window.scrollY, compact = y > 24, m = this.bpNow === 'm';
+    const probe = compact ? 32 : 40; let dark = false;
+    document.querySelectorAll('[data-nav-dark]').forEach(s => { const r = s.getBoundingClientRect(); if (r.top <= probe && r.bottom >= probe) dark = true; });
+    if (this.state.menuOpen) dark = false;
+    if (compact !== this._compact || dark !== this._dark) {
+      this._compact = compact; this._dark = dark;
+      nav.style.setProperty('--nh', compact ? (m ? '60px' : '64px') : (m ? '68px' : '80px'));
+      nav.style.setProperty('--nf', dark ? '#F3EDE2' : '#121212');
+      nav.style.setProperty('--nb', dark ? (compact ? 'rgba(18,18,18,.86)' : 'rgba(18,18,18,.7)') : (compact ? 'rgba(243,237,226,.88)' : 'rgba(243,237,226,.72)'));
+      nav.style.setProperty('--nl', dark ? 'rgba(243,237,226,.14)' : 'rgba(18,18,18,.12)');
+    }
+    let active = 'inicio'; const vh = window.innerHeight;
+    this.SECTIONS.forEach(([id]) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < vh * 0.4) active = id; });
+    if (active !== this.state.active) this.setState({ active });
+    const par = this.parRef.current;
+    if (par && !this.reduced) { const r = par.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) par.style.transform = `translate3d(0,${((r.top + r.height / 2 - vh / 2) * -0.08).toFixed(1)}px,0)`; }
+  }
+
+  onKey = (e) => {
+    const t = e.target, typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+    if (e.key === 'Escape') { this.setState({ cartOpen: false, qvOpen: false, menuOpen: false, searchOpen: false }); return; }
+    if (!typing && (e.key === 'g' || e.key === 'G') && !e.metaKey && !e.ctrlKey && !e.altKey) this.setState(s => ({ gridOn: !s.gridOn }));
+  };
+
+  /* ---------- Rack ---------- */
+  ensureRack() {
+    const root = this.rackRef.current;
+    if (!root) return false;
+    const ok = this.G && this.G.length && this.G[0].el.isConnected && this._rackRoot === root && root.querySelectorAll('[data-slot]').length === this.G.length;
+    if (ok) return true;
+    const first = !this.G;
+    if (this._rackRoot && this._rackRoot !== root) { this._rackRoot.removeEventListener('pointermove', this.onRackMove); this._rackRoot.removeEventListener('pointerleave', this.onRackLeave); this._rackRoot.removeEventListener('scroll', this.onRackScroll); }
+    if (this._rackRoot !== root) {
+      root.addEventListener('pointermove', this.onRackMove);
+      root.addEventListener('pointerleave', this.onRackLeave);
+      root.addEventListener('scroll', this.onRackScroll, { passive: true });
+      this._rackRoot = root;
+    }
+    const slots = [...root.querySelectorAll('[data-slot]')];
+    if (!slots.length) return false;
+    this.G = slots.map((el, i) => ({ el, drop: el.querySelector('[data-drop]'), piv: el.querySelector('[data-pivot]'), faces: [...el.querySelectorAll('[data-face]')], shadow: el.querySelector('[data-shadow]'), ry: 0, vry: 0, rz: 0, vrz: 0, s: 1, vs: 0, tx: 0, vtx: 0, y: first && !this.reduced ? -170 : 0, vy: 0, op: first && !this.reduced ? 0 : 1, b: 1, z: 1, delay: 650 + i * 85, dropped: !first || !!this.reduced, w: 120, h: 150 }));
+    if (first && !this.reduced) this.G.forEach(g => { g.drop.style.opacity = '0'; });
+    this.measureRack();
+    return true;
+  }
+  initRack() {
+    const root = this.rackRef.current; if (!root) return;
+    this._t0 = performance.now();
+    this.rackHover = -1; this.rackRel = 0.5; this.rackFocus = -1;
+    this.ensureRack();
+    if (!this.reduced && this.barRef.current) this.barRef.current.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 1100, easing: this.EASE });
+    const hero = document.getElementById('inicio');
+    this._heroVis = true;
+    if (hero && 'IntersectionObserver' in window) { this._hio = new IntersectionObserver(es => { this._heroVis = es[0].isIntersecting; }); this._hio.observe(hero); }
+  }
+  measureRack() { (this.G || []).forEach(g => { g.w = g.el.offsetWidth || 120; g.h = g.el.offsetHeight || 150; }); }
+  onRackMove = (e) => {
+    if (this.touchMode || e.pointerType === 'touch' || !this.ensureRack()) return;
+    const x = e.clientX; let best = -1, bd = 1e9, centers = [];
+    this.G.forEach((g, i) => { const r = g.el.getBoundingClientRect(); const c = r.left + r.width / 2; centers.push(c); const dd = Math.abs(x - c); if (dd < bd) { bd = dd; best = i; } });
+    const pitch = centers.length > 1 ? centers[1] - centers[0] : 140;
+    this.rackRel = Math.max(0, Math.min(1, (x - centers[best]) / pitch + 0.5));
+    const dx = this._lastX == null ? 0 : x - this._lastX; this._lastX = x;
+    if (best >= 0) this.G[best].vrz += Math.max(-18, Math.min(18, dx * 0.5));
+    if (best !== this.rackHover) { this.rackHover = best; this.setState({ rackH: best }); }
+  };
+  onRackLeave = () => { if (this.touchMode) return; this._lastX = null; this.rackHover = -1; this.setState({ rackH: -1 }); };
+  onRackScroll = () => {
+    const sc = this.rackRef.current; if (!sc || !this.G) return;
+    const v = sc.scrollLeft - (this._lastSL || 0); this._lastSL = sc.scrollLeft;
+    this.G.forEach(g => { g.vrz += Math.max(-10, Math.min(10, -v * 0.12)); });
+  };
+  rackClick(i) {
+    if (this.touchMode) {
+      if (i === this.rackFocus) return this.openRack(i);
+      const sc = this.rackRef.current, el = this.G && this.G[i] && this.G[i].el;
+      if (sc && el) sc.scrollTo({ left: el.offsetLeft - (sc.clientWidth - el.offsetWidth) / 2, behavior: this.reduced ? 'auto' : 'smooth' });
+      return;
+    }
+    this.openRack(i);
+  }
+  openRack(i) { const id = this.RACK[i]; if (id) this.openQv(id); }
+
+  tick = (now) => {
+    const dt = Math.min(0.033, Math.max(0.001, (now - this._last) / 1000)); this._last = now;
+    if (this._heroVis && this.ensureRack()) this.stepRack(dt, now);
+    this.stepCursor();
+    this._raf = requestAnimationFrame(this.tick);
+  };
+  spring(g, k, target, stiff, damp, dt) { const v = 'v' + k; g[v] += (stiff * (target - g[k]) - damp * g[v]) * dt; g[k] += g[v] * dt; }
+  stepRack(dt, now) {
+    const G = this.G, t = now / 1000, red = this.reduced, h = this.rackHover;
+    let focus = -1;
+    if (this.touchMode) {
+      const sc = this.rackRef.current, sr = sc.getBoundingClientRect(), cx = sr.left + sr.width / 2; let bd = 1e9;
+      G.forEach((g, i) => { const r = g.el.getBoundingClientRect(); g.off = (r.left + r.width / 2 - cx) / (r.width || 1); if (Math.abs(g.off) < bd) { bd = Math.abs(g.off); focus = i; } });
+      if (focus !== this.rackFocus) { this.rackFocus = focus; this.setState({ rackH: focus }); }
+    }
+    G.forEach((g, i) => {
+      const since = now - this._t0 - g.delay;
+      if (!g.dropped && since >= 0) { g.dropped = true; g.vrz = (i % 2 ? 1 : -1) * (60 + (i * 37) % 30); }
+      let tRy = 0, tS = 1, tTx = 0;
+      let tRz = red ? 0 : Math.sin(t * 0.8 + i * 1.3) * 0.6 + Math.sin(t * 0.37 + i * 0.7) * 0.35;
+      if (this.touchMode) {
+        tRy = Math.min(100, Math.abs(g.off) * 70); tS = i === focus ? 1.08 : 0.9;
+      } else if (h >= 0) {
+        const dI = i - h, ad = Math.abs(dI);
+        if (ad === 0) { tRy = this.rackRel * 110; tS = 1.3; tRz *= 0.3; }
+        else { tS = ad === 1 ? 0.88 : ad === 2 ? 0.94 : 0.98; tTx = Math.sign(dI) * (ad === 1 ? 0.3 : ad === 2 ? 0.18 : ad === 3 ? 0.08 : 0.03) * g.w; tRy = ad <= 2 ? 14 : 0; }
+      }
+      this.spring(g, 'ry', tRy, 120, 13, dt); this.spring(g, 's', tS, 190, 20, dt); this.spring(g, 'tx', tTx, 160, 20, dt);
+      this.spring(g, 'rz', tRz, 36, 3.2, dt);
+      if (g.dropped) this.spring(g, 'y', 0, 230, 15, dt);
+      if (g.op < 1 && g.dropped) { g.op = Math.min(1, since / 260); g.drop.style.opacity = g.op >= 1 ? '' : g.op.toFixed(3); }
+      const rz = Math.max(-14, Math.min(14, g.rz));
+      g.piv.style.transform = `translate3d(${g.tx.toFixed(2)}px,${g.y.toFixed(2)}px,0) rotateZ(${rz.toFixed(3)}deg) rotateY(${(g.ry * 0.45).toFixed(2)}deg) scale(${g.s.toFixed(4)})`;
+      const rad = g.ry * 0.45 * Math.PI / 180, b = 1 - 0.32 * Math.abs(Math.sin(rad));
+      if (Math.abs(b - g.b) > 0.006) { g.b = b; const f = `brightness(${b.toFixed(3)})`; g.faces[0].style.filter = f; g.faces[1].style.filter = f; }
+      const fx = Math.min(1, Math.max(0, (Math.abs(g.ry) - 35) / 40));
+      if (Math.abs(fx - (g.fx == null ? -1 : g.fx)) > 0.004) { g.fx = fx; g.faces[0].style.opacity = (1 - fx).toFixed(3); g.faces[1].style.opacity = fx.toFixed(3); }
+      const mir = g.ry < 0; if (mir !== g.mir) { g.mir = mir; g.faces[1].style.transform = mir ? 'scaleX(-1)' : 'none'; }
+      const sw = (0.5 + 0.5 * Math.abs(Math.cos(rad))) * g.s;
+      g.shadow.style.transform = `translate3d(${(g.tx + Math.sin(rz * Math.PI / 180) * g.h * 0.5).toFixed(1)}px,${((g.s - 1) * g.h + g.y * 0.2).toFixed(1)}px,0) scale(${sw.toFixed(3)},${(0.8 + 0.2 * g.s).toFixed(3)})`;
+      g.shadow.style.opacity = (g.op * (1 + g.y / 170)).toFixed(3);
+      const z = (h === i || focus === i) ? 5 : 1; if (z !== g.z) { g.z = z; g.el.style.zIndex = z; }
+    });
+  }
+
+  /* ---------- Cursor, magnetic, reveal, counters ---------- */
+  initCursor() {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const el = this.cursorRef.current; if (!el) return;
+    this.cur = { el, ring: el.querySelector('[data-ring]'), lab: el.querySelector('[data-lab]'), x: -100, y: -100, mx: -100, my: -100, mode: '' };
+    el.style.display = 'block';
+    document.documentElement.setAttribute('data-cursor-on', '');
+    window.addEventListener('pointermove', this.onPM, { passive: true });
+    document.addEventListener('pointerover', this.onPO);
+    document.addEventListener('mouseleave', () => { el.style.opacity = '0'; });
+    document.addEventListener('mouseenter', () => { el.style.opacity = '1'; });
+  }
+  onPM = (e) => {
+    if (!this.cur) return; this.cur.mx = e.clientX; this.cur.my = e.clientY;
+    if (this.reduced) return;
+    const m = e.target.closest ? e.target.closest('[data-magnetic]') : null;
+    if (m !== this._mag) { if (this._mag) { this._mag.style.transform = 'translate3d(0,0,0)'; } this._mag = m; if (m) m.style.transition = (m.style.transition ? m.style.transition + ', ' : '') + `transform .4s ${this.EASE}`; }
+    if (m) { const r = m.getBoundingClientRect(); m.style.transform = `translate3d(${((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1)}px,${((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1)}px,0)`; }
+  };
+  onPO = (e) => {
+    if (!this.cur || !e.target.closest) return;
+    const tl = e.target.closest('[data-cursor]'), link = e.target.closest('a, button, select, label, input');
+    let mode = 'dot', text = '';
+    if (tl && !(link && tl.contains(link) && link.tagName === 'BUTTON' && !link.hasAttribute('data-slot'))) { mode = 'label'; text = tl.getAttribute('data-cursor'); }
+    else if (link) mode = 'link';
+    if (mode === this.cur.mode && text === this.cur.text) return;
+    this.cur.mode = mode; this.cur.text = text;
+    const { ring, lab } = this.cur;
+    ring.style.background = '#fff'; ring.style.mixBlendMode = 'difference'; lab.style.opacity = '0';
+    ring.style.transform = mode === 'label' ? 'scale(.26)' : mode === 'link' ? 'scale(.2)' : 'scale(.1)';
+  };
+  stepCursor() {
+    const c = this.cur; if (!c) return;
+    const k = this.reduced ? 1 : 0.22; c.x += (c.mx - c.x) * k; c.y += (c.my - c.y) * k;
+    c.el.style.transform = `translate3d(${c.x.toFixed(1)}px,${c.y.toFixed(1)}px,0)`;
+  }
+  initReveal() {
+    if (this.reduced || !('IntersectionObserver' in window)) return;
+    const els = [...document.querySelectorAll('[data-reveal]')], E = this.EASE;
+    els.forEach(el => { if (el.dataset.reveal === 'clip') el.style.clipPath = 'inset(100% 0 0 0)'; else { el.style.opacity = '0'; el.style.transform = 'translate3d(0,28px,0)'; } });
+    this._io = new IntersectionObserver(ents => {
+      ents.forEach(en => {
+        if (!en.isIntersecting) return; this._io.unobserve(en.target); const el = (this._clipMap && this._clipMap.get(en.target)) || en.target;
+        const sibs = [...el.parentElement.children].filter(c => c.hasAttribute('data-reveal'));
+        const dl = Math.max(0, sibs.indexOf(el)) * 90;
+        if (el.dataset.reveal === 'clip') { el.style.transition = `clip-path 1.2s ${E} ${dl}ms`; requestAnimationFrame(() => { el.style.clipPath = 'inset(0 0 0 0)'; }); }
+        else { el.style.transition = `opacity .7s ${E} ${dl}ms, transform .9s ${E} ${dl}ms`; requestAnimationFrame(() => { el.style.opacity = '1'; el.style.transform = 'translate3d(0,0,0)'; }); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(el => this._io.observe(el.dataset.reveal === 'clip' ? (el.parentElement || el) : el));
+    this._clipMap = new Map(els.filter(el => el.dataset.reveal === 'clip').map(el => [el.parentElement, el]));
+  }
+  initCounters() {
+    if (this.reduced || !('IntersectionObserver' in window)) return;
+    const els = [...document.querySelectorAll('[data-count]')]; els.forEach(el => { el.textContent = '0'; });
+    this._cio = new IntersectionObserver(ents => ents.forEach(en => {
+      if (!en.isIntersecting) return; const el = en.target; this._cio.unobserve(el);
+      const to = +el.dataset.count, t0 = performance.now(), dur = 1600;
+      const step = (n) => { const p = Math.min(1, (n - t0) / dur), e = 1 - Math.pow(1 - p, 4); el.textContent = String(Math.round(to * e)); if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }), { threshold: 0.6 });
+    els.forEach(el => this._cio.observe(el));
+  }
+
+  /* ---------- Cart ---------- */
+  saveCart(cart) { try { localStorage.setItem(this.KEY, JSON.stringify(cart)); } catch (e) {} }
+  setCart(fn) { this.setState(s => { const cart = fn(s.cart).filter(i => i.qty > 0); this.saveCart(cart); return { cart }; }); }
+  addToCart(id, color, size, qty, srcEl) {
+    const p = this.prod(id); if (!p) return; const key = id + '|' + color + '|' + size;
+    this.setCart(c => c.find(i => i.key === key) ? c.map(i => i.key === key ? { ...i, qty: Math.min(10, i.qty + qty) } : i) : [...c, { key, id, color, size, qty }]);
+    const src = this.img(p, color);
+    this.fly(srcEl, src);
+    this.showToast({ title: 'Agregado al carrito', meta: `${p.name} · ${this.COL[color].n} · ${size}`, img: src });
+  }
+  fly(srcEl, src) {
+    const btn = this.cartBtnRef.current; if (!btn) return;
+    const bump = () => { const b = this.badgeRef.current; if (b && !this.reduced) b.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.5)' }, { transform: 'scale(.9)' }, { transform: 'scale(1)' }], { duration: 600, easing: this.EASE }); };
+    if (!srcEl || this.reduced) { bump(); return; }
+    const r = srcEl.getBoundingClientRect(), c = btn.getBoundingClientRect();
+    const im = document.createElement('img'); im.src = src; im.alt = '';
+    Object.assign(im.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', objectFit: 'contain', zIndex: '9999', pointerEvents: 'none', willChange: 'transform, opacity' });
+    document.body.appendChild(im);
+    const dx = c.left + c.width / 2 - (r.left + r.width / 2), dy = c.top + c.height / 2 - (r.top + r.height / 2);
+    const a = im.animate([
+      { transform: 'translate3d(0,0,0) scale(1)', opacity: 1 },
+      { transform: `translate3d(${dx * 0.45}px,${dy * 0.45 - 120}px,0) scale(.45) rotate(-8deg)`, opacity: 1, offset: 0.55 },
+      { transform: `translate3d(${dx}px,${dy}px,0) scale(.06) rotate(-14deg)`, opacity: 0.2 }
+    ], { duration: 900, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
+    a.onfinish = () => { im.remove(); bump(); };
+  }
+  showToast(t) { clearTimeout(this._tt); this.setState({ toast: t, toastOn: true }); this._tt = setTimeout(() => this.setState({ toastOn: false }), 3200); }
+
+  openQv(id, color) { const p = this.prod(id); if (!p) return; const sz = this.sizes(p); this.setState({ qv: { id, color: color || p.colors[0], size: sz[Math.min(1, sz.length - 1)], qty: 1 }, qvOpen: true, qvView: 'front', menuOpen: false }); }
+  setQv(patch) { this.setState(s => ({ qv: { ...s.qv, ...patch } })); }
+
+  animateGrid(change, onlyNewFrom) {
+    const g = this.catRef.current; if (!g || this.reduced || !g.animate) { change(); return; }
+    const run = () => requestAnimationFrame(() => [...g.children].forEach((c, i) => { if (onlyNewFrom != null && i < onlyNewFrom) return; const k = onlyNewFrom != null ? i - onlyNewFrom : i; c.animate([{ opacity: 0, transform: 'translate3d(0,24px,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }], { duration: 600, delay: k * 50, easing: this.EASE, fill: 'backwards' }); }));
+    if (onlyNewFrom != null) { change(); run(); return; }
+    const a = g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: this.EASE, fill: 'forwards' });
+    a.onfinish = () => { change(); requestAnimationFrame(() => { a.cancel(); run(); }); };
+  }
+  scrollToId(id) { const el = document.getElementById(id); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 64, behavior: this.reduced ? 'auto' : 'smooth' }); }
+
+  pv(p) {
+    const s = this.state, c = s.cardColor[p.id] || p.colors[0], hov = s.hoverCard === p.id, show = hov || s.touch, sz = this.sizes(p);
+    return {
+      id: p.id, name: p.name, sub: p.sub, price: this.fmt(p.price), old: p.old ? this.fmt(p.old) : '', hasOld: !!p.old, isNew: p.tag === 'Nuevo', isSale: p.tag === '-20%',
+      front: this.img(p, c, 'front'), back: this.img(p, c, 'back'), alt: `${p.name} en color ${this.COL[c].n}`,
+      frontOp: hov ? 0 : 1, backOp: hov ? 1 : 0, imgScale: hov ? 1.04 : 1, addOp: show ? 1 : 0, addY: show ? '0px' : '12px', addAria: `Agregar ${p.name} al carrito`,
+      swatches: p.colors.map(k => ({ hex: this.COL[k].h, label: `Color ${this.COL[k].n}`, pressed: k === c ? 'true' : 'false', ring: k === c ? '#121212' : 'transparent', onClick: (e) => { e.stopPropagation(); this.setState(st => ({ cardColor: { ...st.cardColor, [p.id]: k } })); } })),
+      onEnter: () => { if (this.state.hoverCard !== p.id) this.setState({ hoverCard: p.id }); },
+      onLeave: () => this.setState(st => st.hoverCard === p.id ? { hoverCard: null } : null),
+      onOpen: () => this.openQv(p.id, c),
+      onAdd: (e) => { e.stopPropagation(); const card = e.currentTarget.closest('[data-card]'); this.addToCart(p.id, c, sz[Math.min(1, sz.length - 1)], 1, card && card.querySelector('[data-img]')); }
+    };
+  }
+
+  renderVals() {
+    const s = this.state, E = this.EASE;
+    const count = s.cart.reduce((a, i) => a + i.qty, 0);
+    const subtotal = s.cart.reduce((a, i) => a + this.prod(i.id).price * i.qty, 0);
+    const free = subtotal >= this.FREE, ship = subtotal === 0 || free ? 0 : this.SHIP;
+
+    if (!this._rack) this._rack = this.RACK.map((id, i) => { const p = this.prod(id); return { i, front: p.cut, back: p.cutSide, aria: `${p.name}, ${this.COL[p.colors[0]].n}, ${this.fmt(p.price)}. Abrir vista rápida` }; });
+    const rack = this._rack.map(r => ({ ...r, onClick: (e) => { e.stopPropagation(); this.rackClick(e.detail === 0 || this.touchMode || this.rackHover < 0 ? r.i : this.rackHover); }, onFocus: () => { if (!this.touchMode) { this.rackHover = r.i; this.rackRel = 0.72; this.setState({ rackH: r.i }); } }, onBlur: () => { if (!this.touchMode && this.rackHover === r.i) { this.rackHover = -1; this.setState({ rackH: -1 }); } } }));
+    const rp = s.rackH >= 0 && this.prod(this.RACK[s.rackH]);
+
+    const q = s.query.trim().toLowerCase();
+    let list = this.P.filter(p => s.filter === 'todo' || p.cat === s.filter);
+    if (q) list = list.filter(p => (p.name + ' ' + this.catLabel(p.cat) + ' ' + p.sub + ' ' + p.desc).toLowerCase().includes(q));
+    if (s.sort === 'asc') list = [...list].sort((a, b) => a.price - b.price);
+    if (s.sort === 'desc') list = [...list].sort((a, b) => b.price - a.price);
+    const vis = s.showAll ? list : list.slice(0, 8);
+
+    const qp = s.qv && this.prod(s.qv.id), qv = s.qv;
+    const sizes = qp ? this.sizes(qp) : ['S', 'M', 'L', 'XL'];
+    const t = s.toast || {};
+
+    return {
+      navRef: this.navRef, rackRef: this.rackRef, barRef: this.barRef, badgeRef: this.badgeRef, cartBtnRef: this.cartBtnRef, qvImgRef: this.qvImgRef, qvCloseRef: this.qvCloseRef, cartCloseRef: this.cartCloseRef, parRef: this.parRef, wordRef: this.wordRef, catRef: this.catRef, cursorRef: this.cursorRef, searchRef: this.searchRef,
+      navLinks: this.SECTIONS.map(([id, label]) => ({ href: '#' + id, label, current: s.active === id ? 'true' : 'false', bs: s.active === id ? '100% 1px' : '0% 1px' })),
+      menuLinks: this.SECTIONS.map(([id, label], i) => ({ href: '#' + id, label, n: '0' + (i + 1), y: s.menuOpen ? 'translate3d(0,0,0)' : 'translate3d(0,32px,0)', d: (s.menuOpen ? 120 + i * 70 : 0) + 'ms' })),
+      menuVis: s.menuOpen ? 'visible' : 'hidden', menuO: s.menuOpen ? 1 : 0, menuExp: s.menuOpen ? 'true' : 'false', menuAria: s.menuOpen ? 'Cerrar menú' : 'Abrir menú',
+      burger1: s.menuOpen ? 'translateY(3.5px) rotate(45deg)' : 'none', burger2: s.menuOpen ? 'translateY(-3.5px) rotate(-45deg)' : 'none',
+      toggleMenu: () => this.setState(st => ({ menuOpen: !st.menuOpen, searchOpen: false }), () => { this._compact = null; this.updateScroll(); }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      searchOpen: s.searchOpen, searchExp: s.searchOpen ? 'true' : 'false', query: s.query,
+      toggleSearch: () => this.setState(st => ({ searchOpen: !st.searchOpen })),
+      onQuery: (e) => this.setState({ query: e.target.value, showAll: true }),
+      onQueryKey: (e) => { if (e.key === 'Enter') { this.setState({ searchOpen: false }); this.scrollToId('catalogo'); } },
+      clearQuery: () => this.setState({ query: '', showAll: false }),
+      cartCount: count, badgeOp: count > 0 ? 1 : 0, cartAria: `Carrito, ${count} ${count === 1 ? 'prenda' : 'prendas'}`,
+      openCart: () => this.setState({ cartOpen: true, toastOn: false, menuOpen: false }), closeCart: () => this.setState({ cartOpen: false }),
+
+      rack, onRackClick: () => { if (!this.touchMode && this.rackHover >= 0) this.openRack(this.rackHover); },
+      capName: rp ? rp.name : 'La colección',
+      capMeta: rp ? `${this.COL[rp.colors[0]].n} · ${this.fmt(rp.price)}` : '7 remeras oversize de algodón peinado',
+      hint: s.touch ? 'Deslizá para girar · Tocá para explorar' : 'Pasá el cursor para girar · Click para explorar',
+      marquee: Array.from({ length: 16 }, (_, i) => ['Envíos a todo el país', 'Cuotas sin interés', 'Cambios sin cargo', 'Hecho en Córdoba'][i % 4]),
+
+      featured: this.FEATURED.map(id => this.pv(this.prod(id))),
+      catalog: vis.map(p => this.pv(p)), catEmpty: list.length === 0,
+      resultText: `${list.length} ${list.length === 1 ? 'prenda' : 'prendas'}`,
+      canLoadMore: !s.showAll && list.length > 8,
+      loadMore: () => this.animateGrid(() => this.setState({ showAll: true }), vis.length),
+      filters: this.CATS.map(([k, label]) => { const on = s.filter === k; return { label, count: k === 'todo' ? this.P.length : this.P.filter(p => p.cat === k).length, pressed: on ? 'true' : 'false', bg: on ? '#121212' : 'transparent', fg: on ? '#F3EDE2' : '#121212', border: on ? '#121212' : '#D9D2C4', onClick: () => { if (k !== this.state.filter) this.animateGrid(() => this.setState({ filter: k, showAll: false })); } }; }),
+      sort: s.sort, onSort: (e) => { const v = e.target.value; this.animateGrid(() => this.setState({ sort: v })); },
+
+      qvVis: s.qvOpen ? 'visible' : 'hidden', qvHidden: s.qvOpen ? 'false' : 'true', qvO: s.qvOpen ? 1 : 0, qvT: s.qvOpen ? 'translate3d(0,0,0) scale(1)' : 'translate3d(0,24px,0) scale(.98)',
+      closeQv: () => this.setState({ qvOpen: false }),
+      qvImg: qp ? this.img(qp, qv.color, s.qvView) : this.P[0].photo, qvAlt: qp ? `${qp.name} en ${this.COL[qv.color].n}, vista ${s.qvView === 'front' ? 'frontal' : 'de perfil'}` : '',
+      qvViews: (qp && qp.photo2 ? [['front', 'Frente'], ['back', 'Perfil']] : [['front', 'Frente']]).map(([k, label]) => ({ label, pressed: s.qvView === k ? 'true' : 'false', border: s.qvView === k ? '#121212' : '#D9D2C4', onClick: () => this.setState({ qvView: k }) })),
+      qvCat: qp ? this.catLabel(qp.cat) + ' · ' + qp.sub : '', qvName: qp ? qp.name : '', qvPrice: qp ? this.fmt(qp.price) : '', qvOld: qp && qp.old ? this.fmt(qp.old) : '', qvHasOld: !!(qp && qp.old), qvDesc: qp ? qp.desc : '',
+      qvColorName: qp ? this.COL[qv.color].n : '',
+      qvColors: qp ? qp.colors.map(k => ({ hex: this.COL[k].h, label: `Color ${this.COL[k].n}`, pressed: k === qv.color ? 'true' : 'false', ring: k === qv.color ? '#121212' : 'transparent', onClick: () => this.setQv({ color: k }) })) : [],
+      qvSizes: sizes.map(z => { const on = qv && qv.size === z; return { label: z, pressed: on ? 'true' : 'false', bg: on ? '#121212' : 'transparent', fg: on ? '#F3EDE2' : '#121212', border: on ? '#121212' : '#D9D2C4', onClick: () => this.setQv({ size: z }) }; }),
+      qvQty: qv ? qv.qty : 1, qvInc: () => this.setQv({ qty: Math.min(10, qv.qty + 1) }), qvDec: () => this.setQv({ qty: Math.max(1, qv.qty - 1) }),
+      qvAdd: () => { if (!qp) return; const el = this.qvImgRef.current; this.addToCart(qp.id, qv.color, qv.size, qv.qty, el); setTimeout(() => this.setState({ qvOpen: false }), 250); },
+
+      cartVis: s.cartOpen ? 'visible' : 'hidden', cartHidden: s.cartOpen ? 'false' : 'true', cartO: s.cartOpen ? 1 : 0, cartX: s.cartOpen ? '0%' : '100%',
+      cartHas: s.cart.length > 0, cartEmpty: s.cart.length === 0,
+      cartItems: s.cart.map(i => { const p = this.prod(i.id); return { img: this.img(p, i.color), alt: `${p.name} ${this.COL[i.color].n}`, name: p.name, meta: `Talle ${i.size} · ${this.COL[i.color].n} · ${this.fmt(p.price)}`, qty: i.qty, sub: this.fmt(p.price * i.qty), inc: () => this.setCart(c => c.map(x => x.key === i.key ? { ...x, qty: Math.min(10, x.qty + 1) } : x)), dec: () => this.setCart(c => c.map(x => x.key === i.key ? { ...x, qty: x.qty - 1 } : x)), remove: () => this.setCart(c => c.filter(x => x.key !== i.key)) }; }),
+      shipMsg: free ? 'Tenés envío gratis a todo el país.' : `Te faltan ${this.fmt(this.FREE - subtotal)} para el envío gratis.`,
+      shipP: Math.min(1, subtotal / this.FREE).toFixed(3),
+      subtotal: this.fmt(subtotal), shipText: free ? 'Gratis' : this.fmt(ship), total: this.fmt(subtotal + ship),
+      checkout: () => this.showToast({ title: '¡Gracias!', meta: 'Checkout de demostración: acá se conecta la pasarela de pago.', img: s.cart[0] ? this.img(this.prod(s.cart[0].id), s.cart[0].color) : '' }),
+
+      toastO: s.toastOn ? 1 : 0, toastY: s.toastOn ? '0px' : '24px', toastPE: s.toastOn ? 'auto' : 'none', toastTitle: t.title || '', toastMeta: t.meta || '', toastImg: t.img || this.P[0].photo,
+
+      nlForm: !s.nlDone, nlDone: s.nlDone, onNewsletter: (e) => { e.preventDefault(); this.setState({ nlDone: true }); },
+
+      gridOn: s.gridOn, gridCols: Array.from({ length: 12 }, (_, i) => i), gridLabel: (s.bp === 'd' ? 12 : s.bp === 't' ? 8 : 4) + ' col'
+    };
+  }
+}
+</script>
+</body>
+</html>
