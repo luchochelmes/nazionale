@@ -440,36 +440,11 @@ const PRODUCTS = [
 ];
 const O = (id, date, customer, email, phone, city, address, lines, ship, shipCost, payment, status) => ({ id, date, customer, email, phone, city, address, lines, ship, shipCost, payment, status, tracking: '', note: '' });
 const L = (name, size, qty, price) => ({ name, size, qty, price });
-const ORDERS = [
-  O('#1052', '10 dic · 11:42', 'Martina Ferreyra', 'martina.f@gmail.com', '351 612 4410', 'Córdoba Capital', 'Achával Rodríguez 220', [L('Remera Curva Sud', 'M', 2, 42900)], 'Retiro en showroom', 0, 'Mercado Pago · 3 cuotas', 'pagado'),
-  O('#1051', '10 dic · 09:15', 'Tomás Bustos', 'tbustos@outlook.com', '351 455 0921', 'Villa Carlos Paz', 'San Martín 1840', [L('Remera Numero Dieci', 'L', 1, 42900), L('Remera Passione', 'L', 1, 42900)], 'Andreani a domicilio', 0, 'VISA · 6 cuotas', 'pagado'),
-  O('#1050', '9 dic · 21:03', 'Lucía Paredes', 'lu.paredes@gmail.com', '11 5023 8812', 'CABA', 'Thames 1450, 3B', [L('Nata per il Calcio Mini', 'S', 2, 32900)], 'Correo Argentino', 6900, 'Transferencia', 'pendiente'),
-  O('#1049', '9 dic · 17:40', 'Federico Allende', 'fallende@gmail.com', '351 300 7721', 'Córdoba Capital', 'Bv. Chacabuco 512', [L('Botín Stadio Nero', '42', 1, 54900)], 'Andreani a domicilio', 0, 'Mercado Pago · 6 cuotas', 'preparacion'),
-  O('#1048', '9 dic · 12:28', 'Camila Ríos', 'camirios@gmail.com', '341 622 1093', 'Rosario', 'Pellegrini 980', [L('Remera Il Giocatore', 'M', 1, 34300), L('Nata per il Calcio Blanca', 'M', 1, 34900)], 'Andreani a domicilio', 6900, 'Mastercard · 3 cuotas', 'enviado'),
-  O('#1047', '8 dic · 19:55', 'Joaquín Molina', 'joaco.molina@gmail.com', '351 588 3012', 'Córdoba Capital', 'Obispo Trejo 1100', [L('Botín Stadio Crema', '41', 1, 54900)], 'Retiro en showroom', 0, 'Mercado Pago', 'entregado'),
-  O('#1046', '8 dic · 10:12', 'Sofía Quiroga', 'sofiq@hotmail.com', '261 410 2290', 'Mendoza', 'Sarmiento 233', [L('Remera Passione', 'S', 3, 42900)], 'Andreani a domicilio', 0, 'AMEX', 'enviado'),
-  O('#1045', '7 dic · 16:47', 'Bruno Herrera', 'bherrera@gmail.com', '351 701 6623', 'Río Cuarto', 'Constitución 640', [L('Remera Il Giocatore', 'L', 1, 34300)], 'Correo Argentino', 6900, 'Mercado Pago', 'cancelado'),
-  O('#1044', '7 dic · 09:30', 'Valentina Sosa', 'vale.sosa@gmail.com', '351 233 9987', 'Córdoba Capital', 'Fructuoso Rivera 302', [L('Remera Passione', 'M', 1, 42900)], 'Retiro en showroom', 0, 'VISA · 3 cuotas', 'entregado'),
-  O('#1043', '6 dic · 22:18', 'Agustín Peralta', 'aperalta@gmail.com', '351 640 1188', 'Alta Gracia', 'Belgrano 77', [L('Remera Curva Sud', 'XL', 1, 42900), L('Nata per il Calcio Negra', 'XL', 1, 34900)], 'Andreani a domicilio', 6900, 'Mercado Pago · 3 cuotas', 'pagado')
-];
-const RETURNS = [
-  { id: 'C-118', order: '#1044', customer: 'Valentina Sosa', item: 'Remera Passione (M → L)', type: 'Cambio de talle', reason: 'Le quedó chico de mangas', date: '9 dic', status: 'Pendiente' },
-  { id: 'A-021', order: '#1047', customer: 'Joaquín Molina', item: 'Botín Stadio Crema', type: 'Botón de arrepentimiento', reason: 'Solicita reintegro total', date: '9 dic', status: 'Pendiente' },
-  { id: 'C-117', order: '#1039', customer: 'Paula Gómez', item: 'Remera Passione (L → M)', type: 'Cambio de talle', reason: 'Prefiere un talle menos', date: '5 dic', status: 'Aprobado' },
-  { id: 'C-116', order: '#1031', customer: 'Nicolás Vera', item: 'Nata per il Calcio Mini', type: 'Cambio de color', reason: 'Fuera de plazo (34 días)', date: '2 dic', status: 'Rechazado' }
-];
-const SUBS = ['ana.lopez@gmail.com', 'mfernandez@outlook.com', 'juli.castro@gmail.com', 'rodrigo.paz@gmail.com', 'caro.benitez@hotmail.com', 'diego.luna@gmail.com', 'mica.torres@gmail.com', 'santi.ortiz@gmail.com'].map((email, i) => ({ email, date: (10 - i) + ' dic' }));
-const CUSTOMERS = [
-  ['Martina Ferreyra', 'martina.f@gmail.com', 'Córdoba Capital', 4, 214600, '10 dic'],
-  ['Tomás Bustos', 'tbustos@outlook.com', 'Villa Carlos Paz', 2, 150600, '10 dic'],
-  ['Lucía Paredes', 'lu.paredes@gmail.com', 'CABA', 1, 71800, '9 dic'],
-  ['Federico Allende', 'fallende@gmail.com', 'Córdoba Capital', 3, 248700, '9 dic'],
-  ['Camila Ríos', 'camirios@gmail.com', 'Rosario', 2, 128900, '9 dic'],
-  ['Joaquín Molina', 'joaco.molina@gmail.com', 'Córdoba Capital', 5, 301200, '8 dic'],
-  ['Sofía Quiroga', 'sofiq@hotmail.com', 'Mendoza', 1, 98700, '8 dic'],
-  ['Valentina Sosa', 'vale.sosa@gmail.com', 'Córdoba Capital', 2, 117800, '7 dic']
-].map(([name, email, city, orders, spent, last]) => ({ name, email, city, orders, spentFmt: fmt(spent), last }));
-const CHART = [182, 240, 156, 310, 274, 198, 405, 362, 220, 288, 341, 512, 436, 389];
+const ORDERS = [];
+const RETURNS = [];
+const SUBS = [];
+const CUSTOMERS = [];
+const CHART = Array(14).fill(0);
 const NAV = [['resumen', 'Resumen'], ['pedidos', 'Pedidos'], ['productos', 'Productos'], ['categorias', 'Categorías'], ['cambios', 'Cambios y devoluciones'], ['contenido', 'Contenido del sitio'], ['config', 'Configuración']];
 const TITLES = { resumen: 'Resumen', pedidos: 'Pedidos', productos: 'Productos', categorias: 'Categorías', cambios: 'Cambios y devoluciones', contenido: 'Contenido del sitio', config: 'Configuración' };
 
@@ -526,13 +501,15 @@ class Component extends DCLogic {
     const nav = NAV.map(([k, label]) => ({ label, go: () => this.go(k), bg: scr === k ? '#34322e' : 'transparent', fg: scr === k ? '#fff' : '#bdb9b0',
       badge: k === 'pedidos' ? (toPrep || false) : k === 'cambios' ? (pendRet || false) : false }));
 
-    const maxC = Math.max(...CHART);
+    const maxC = Math.max(1, ...CHART);
     const chart = CHART.map((v, i) => ({ h: (v / maxC * 100) + '%', d: String(27 + i > 30 ? i - 3 : 27 + i), tip: fmt(v * 1000), color: i === CHART.length - 1 ? '#c9b48a' : '#1d1c1a' }));
     const valid = s.orders.filter(o => o.status !== 'cancelado');
+    const ventas30 = valid.reduce((a, o) => a + this.orderTotal(o), 0);
+    const ticketProm = valid.length ? ventas30 / valid.length : 0;
     const kpis = [
-      { label: 'Ventas · 30 días', value: '$ 4,81 M', note: '+12% vs. mes anterior' },
-      { label: 'Pedidos · 30 días', value: '96', note: valid.length + ' esta semana' },
-      { label: 'Ticket promedio', value: fmt(50130), note: '1,8 prendas por pedido' },
+      { label: 'Ventas · 30 días', value: fmt(ventas30), note: 'Sin datos todavía' },
+      { label: 'Pedidos · 30 días', value: String(valid.length), note: valid.length + ' esta semana' },
+      { label: 'Ticket promedio', value: fmt(ticketProm), note: 'Sin datos todavía' },
       { label: 'Por preparar', value: String(toPrep), note: 'pagados sin despachar' }
     ];
     const alerts = [
@@ -604,7 +581,7 @@ class Component extends DCLogic {
       saveAll: () => this.flash('Cambios guardados y publicados'),
       kpis, chart, chartTotal: fmt(CHART.reduce((a, b) => a + b, 0) * 1000), alerts,
       recentOrders: s.orders.slice(0, 5).map(o => this.orderView(o)),
-      topProducts: [['Remera Curva Sud', 42], ['Remera Numero Dieci', 37], ['Botín Stadio Nero', 21], ['Nata per il Calcio Blanca', 18], ['Remera Domenica allo Stadio', 11]].map(([name, units], i) => ({ rank: '0' + (i + 1), name, units })),
+      topProducts: [],
       goPedidos: () => this.go('pedidos'),
       orderTabs, orderRows, noOrders: orderRows.length === 0, orderQuery: s.orderQuery, setOrderQuery: e => this.setState({ orderQuery: e.target.value }),
       order, orderStatusBtns,
