@@ -9,9 +9,9 @@
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#f5f3ee;color:#1d1c1a;font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#f5f3ee;color:#1d1c1a;font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:#1d1c1a;text-decoration:underline;text-underline-offset:3px}
 a:hover{color:#6b5a3e}
 *{box-sizing:border-box}
@@ -21,14 +21,14 @@ input,textarea,select,button{font-family:inherit}
 <div style="display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh">
   <aside style="background:#1d1c1a;color:#e9e6df;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:28px 16px 20px">
     <div style="padding:0 10px 28px;display:flex;flex-direction:column;gap:4px">
-      <div style="font-family:Geist;font-weight:600;letter-spacing:0.22em;font-size:15px">NAZIONALE</div>
-      <div style="font-family:'Geist Mono';font-size:11px;color:#9a968c;letter-spacing:0.06em">BACKOFFICE</div>
+      <div style="font-family:Manrope;font-weight:600;letter-spacing:0.22em;font-size:15px">NAZIONALE</div>
+      <div style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:11px;color:#9a968c;letter-spacing:0.06em">BACKOFFICE</div>
     </div>
     <nav style="display:flex;flex-direction:column;gap:2px">
       <sc-for list="{{ nav }}" as="n" hint-placeholder-count="9">
         <button onClick="{{ n.go }}" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border:0;border-radius:3px;cursor:pointer;text-align:left;font-size:14px;background:{{ n.bg }};color:{{ n.fg }}">
           <span>{{ n.label }}</span>
-          <sc-if value="{{ n.badge }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Geist Mono';font-size:11px;background:#c9b48a;color:#1d1c1a;padding:1px 7px;border-radius:10px">{{ n.badge }}</span></sc-if>
+          <sc-if value="{{ n.badge }}" hint-placeholder-val="{{ false }}"><span style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:11px;background:#c9b48a;color:#1d1c1a;padding:1px 7px;border-radius:10px">{{ n.badge }}</span></sc-if>
         </button>
       </sc-for>
     </nav>
@@ -44,8 +44,8 @@ input,textarea,select,button{font-family:inherit}
   <main style="min-width:0;padding:32px 40px 64px">
     <header style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:28px">
       <div style="display:flex;flex-direction:column;gap:6px">
-        <div style="font-family:'Geist Mono';font-size:11px;letter-spacing:0.08em;color:#5e594f;text-transform:uppercase">{{ todayLabel }}</div>
-        <h1 style="margin:0;font-family:Newsreader;font-weight:400;font-size:40px;letter-spacing:-0.01em;line-height:1.05">{{ screenTitle }}</h1>
+        <div style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:11px;letter-spacing:0.08em;color:#5e594f;text-transform:uppercase">{{ todayLabel }}</div>
+        <h1 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:40px;letter-spacing:-0.01em;line-height:1.05">{{ screenTitle }}</h1>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <sc-if value="{{ isProductos }}" hint-placeholder-val="{{ false }}">
@@ -64,19 +64,19 @@ input,textarea,select,button{font-family:inherit}
           <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
             <div style="background:#fbfaf7;border:1px solid #e2ded5;padding:20px 22px;display:flex;flex-direction:column;gap:8px">
               <div style="font-size:12px;color:#5e594f">{{ k.label }}</div>
-              <div style="font-family:Newsreader;font-size:34px;line-height:1">{{ k.value }}</div>
-              <div style="font-family:'Geist Mono';font-size:11px;color:#5e594f">{{ k.note }}</div>
+              <div style="font-family:'Bodoni Moda',serif;font-size:34px;line-height:1">{{ k.value }}</div>
+              <div style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:11px;color:#5e594f">{{ k.note }}</div>
             </div>
           </sc-for>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px">
           <section style="background:#fbfaf7;border:1px solid #e2ded5;padding:22px;display:flex;flex-direction:column;gap:18px">
-            <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:15px;font-weight:500">Ventas · últimos 14 días</h2><span style="font-family:'Geist Mono';font-size:12px;color:#5e594f">{{ chartTotal }}</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:15px;font-weight:500">Ventas · últimos 14 días</h2><span style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:12px;color:#5e594f">{{ chartTotal }}</span></div>
             <div style="display:flex;align-items:flex-end;gap:6px;height:180px">
               <sc-for list="{{ chart }}" as="c" hint-placeholder-count="14">
                 <div title="{{ c.tip }}" style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;height:100%">
                   <div style="background:{{ c.color }};height:{{ c.h }};min-height:4px"></div>
-                  <div style="font-family:'Geist Mono';font-size:11px;color:#5e594f;text-align:center">{{ c.d }}</div>
+                  <div style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:11px;color:#5e594f;text-align:center">{{ c.d }}</div>
                 </div>
               </sc-for>
             </div>
@@ -86,7 +86,7 @@ input,textarea,select,button{font-family:inherit}
             <sc-for list="{{ alerts }}" as="a" hint-placeholder-count="3">
               <button onClick="{{ a.go }}" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border:0;border-top:1px solid #ebe8e1;background:none;cursor:pointer;text-align:left;font-size:14px;color:#1d1c1a">
                 <span style="display:flex;flex-direction:column;gap:3px"><span>{{ a.title }}</span><span style="font-size:12px;color:#5e594f">{{ a.sub }}</span></span>
-                <span style="font-family:Newsreader;font-size:26px">{{ a.n }}</span>
+                <span style="font-family:'Bodoni Moda',serif;font-size:26px">{{ a.n }}</span>
               </button>
             </sc-for>
           </section>
@@ -96,10 +96,10 @@ input,textarea,select,button{font-family:inherit}
             <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:15px;font-weight:500">Pedidos recientes</h2><button onClick="{{ goPedidos }}" style="border:0;background:none;font-size:13px;cursor:pointer;text-decoration:underline;color:#1d1c1a">Ver todos</button></div>
             <sc-for list="{{ recentOrders }}" as="o" hint-placeholder-count="5">
               <div onClick="{{ o.open }}" style="display:grid;grid-template-columns:64px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #ebe8e1;cursor:pointer;font-size:14px">
-                <span style="font-family:'Geist Mono';font-size:12px;color:#5e594f">{{ o.id }}</span>
+                <span style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:12px;color:#5e594f">{{ o.id }}</span>
                 <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ o.customer }}</span>
                 <span style="font-size:11px;padding:3px 8px;border-radius:10px;background:{{ o.bg }};color:{{ o.fg }}">{{ o.statusLabel }}</span>
-                <span style="font-family:'Geist Mono';font-size:13px;text-align:right;min-width:90px">{{ o.totalFmt }}</span>
+                <span style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:13px;text-align:right;min-width:90px">{{ o.totalFmt }}</span>
               </div>
             </sc-for>
           </section>
@@ -107,9 +107,9 @@ input,textarea,select,button{font-family:inherit}
             <h2 style="margin:0;font-size:15px;font-weight:500">Más vendidos del mes</h2>
             <sc-for list="{{ topProducts }}" as="t" hint-placeholder-count="5">
               <div style="display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #ebe8e1;font-size:14px">
-                <span style="font-family:'Geist Mono';font-size:12px;color:#5e594f">{{ t.rank }}</span>
+                <span style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:12px;color:#5e594f">{{ t.rank }}</span>
                 <span>{{ t.name }}</span>
-                <span style="font-family:'Geist Mono';font-size:12px;color:#5e594f">{{ t.units }} u.</span>
+                <span style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:12px;color:#5e594f">{{ t.units }} u.</span>
               </div>
             </sc-for>
           </section>
@@ -123,24 +123,24 @@ input,textarea,select,button{font-family:inherit}
         <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between">
           <div style="display:flex;gap:4px;flex-wrap:wrap">
             <sc-for list="{{ orderTabs }}" as="t" hint-placeholder-count="7">
-              <button onClick="{{ t.go }}" style="padding:7px 12px;border:1px solid {{ t.border }};background:{{ t.bg }};color:{{ t.fg }};border-radius:20px;font-size:13px;cursor:pointer;display:flex;gap:6px">{{ t.label }}<span style="font-family:'Geist Mono';font-size:11px;opacity:0.7">{{ t.count }}</span></button>
+              <button onClick="{{ t.go }}" style="padding:7px 12px;border:1px solid {{ t.border }};background:{{ t.bg }};color:{{ t.fg }};border-radius:20px;font-size:13px;cursor:pointer;display:flex;gap:6px">{{ t.label }}<span style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:11px;opacity:0.7">{{ t.count }}</span></button>
             </sc-for>
           </div>
           <input value="{{ orderQuery }}" onChange="{{ setOrderQuery }}" placeholder="Buscar por n° o cliente" style="width:260px;max-width:100%;padding:9px 12px;border:1px solid #d9d5cc;background:#fff;font-size:14px;border-radius:2px;outline:none">
         </div>
         <div style="background:#fbfaf7;border:1px solid #e2ded5;overflow-x:auto">
-          <div style="display:grid;grid-template-columns:80px 110px minmax(160px,1.4fr) minmax(120px,1fr) 70px 150px 120px;gap:12px;padding:12px 18px;font-family:'Geist Mono';font-size:11px;letter-spacing:0.05em;color:#5e594f;text-transform:uppercase;border-bottom:1px solid #e2ded5;min-width:860px">
+          <div style="display:grid;grid-template-columns:80px 110px minmax(160px,1.4fr) minmax(120px,1fr) 70px 150px 120px;gap:12px;padding:12px 18px;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:11px;letter-spacing:0.05em;color:#5e594f;text-transform:uppercase;border-bottom:1px solid #e2ded5;min-width:860px">
             <span>Pedido</span><span>Fecha</span><span>Cliente</span><span>Envío</span><span>Items</span><span>Estado</span><span style="text-align:right">Total</span>
           </div>
           <sc-for list="{{ orderRows }}" as="o" hint-placeholder-count="8">
             <div onClick="{{ o.open }}" style="display:grid;grid-template-columns:80px 110px minmax(160px,1.4fr) minmax(120px,1fr) 70px 150px 120px;gap:12px;padding:14px 18px;align-items:center;border-bottom:1px solid #ebe8e1;font-size:14px;cursor:pointer;min-width:860px" style-hover="background:#f3f0e9">
-              <span style="font-family:'Geist Mono';font-size:12px">{{ o.id }}</span>
+              <span style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:12px">{{ o.id }}</span>
               <span style="color:#5e594f;font-size:13px">{{ o.date }}</span>
               <span style="display:flex;flex-direction:column;gap:2px"><span>{{ o.customer }}</span><span style="font-size:12px;color:#5e594f">{{ o.city }}</span></span>
               <span style="font-size:13px;color:#55514a">{{ o.shipShort }}</span>
-              <span style="font-family:'Geist Mono';font-size:12px">{{ o.itemsCount }}</span>
+              <span style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:12px">{{ o.itemsCount }}</span>
               <span><span style="font-size:11px;padding:3px 8px;border-radius:10px;background:{{ o.bg }};color:{{ o.fg }}">{{ o.statusLabel }}</span></span>
-              <span style="font-family:'Geist Mono';font-size:13px;text-align:right">{{ o.totalFmt }}</span>
+              <span style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:13px;text-align:right">{{ o.totalFmt }}</span>
             </div>
           </sc-for>
           <sc-if value="{{ noOrders }}" hint-placeholder-val="{{ false }}"><div style="padding:40px;text-align:center;color:#5e594f;font-size:14px">No hay pedidos con ese filtro.</div></sc-if>
@@ -154,13 +154,13 @@ input,textarea,select,button{font-family:inherit}
         <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between">
           <div style="display:flex;gap:4px;flex-wrap:wrap">
             <sc-for list="{{ catTabs }}" as="t" hint-placeholder-count="7">
-              <button onClick="{{ t.go }}" style="padding:7px 12px;border:1px solid {{ t.border }};background:{{ t.bg }};color:{{ t.fg }};border-radius:20px;font-size:13px;cursor:pointer;display:flex;gap:6px">{{ t.label }}<span style="font-family:'Geist Mono';font-size:11px;opacity:0.7">{{ t.count }}</span></button>
+              <button onClick="{{ t.go }}" style="padding:7px 12px;border:1px solid {{ t.border }};background:{{ t.bg }};color:{{ t.fg }};border-radius:20px;font-size:13px;cursor:pointer;display:flex;gap:6px">{{ t.label }}<span style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:11px;opacity:0.7">{{ t.count }}</span></button>
             </sc-for>
           </div>
           <input value="{{ productQuery }}" onChange="{{ setProductQuery }}" placeholder="Buscar producto" style="width:240px;max-width:100%;padding:9px 12px;border:1px solid #d9d5cc;background:#fff;font-size:14px;border-radius:2px;outline:none">
         </div>
         <div style="background:#fbfaf7;border:1px solid #e2ded5;overflow-x:auto">
-          <div style="display:grid;grid-template-columns:minmax(240px,2fr) 110px 130px minmax(150px,1fr) 110px;gap:14px;padding:12px 18px;font-family:'Geist Mono';font-size:11px;letter-spacing:0.05em;color:#5e594f;text-transform:uppercase;border-bottom:1px solid #e2ded5;min-width:820px">
+          <div style="display:grid;grid-template-columns:minmax(240px,2fr) 110px 130px minmax(150px,1fr) 110px;gap:14px;padding:12px 18px;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:11px;letter-spacing:0.05em;color:#5e594f;text-transform:uppercase;border-bottom:1px solid #e2ded5;min-width:820px">
             <span>Producto</span><span>Categoría</span><span>Precio</span><span>Stock por talle</span><span>Estado</span>
           </div>
           <sc-for list="{{ productRows }}" as="p" hint-placeholder-count="8">
@@ -170,17 +170,17 @@ input,textarea,select,button{font-family:inherit}
                 <span style="display:flex;flex-direction:column;gap:4px;min-width:0">
                   <span>{{ p.name }}</span>
                   <span style="display:flex;gap:4px;flex-wrap:wrap">
-                    <sc-if value="{{ p.nuevo }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Geist Mono';font-size:11px;padding:1px 6px;border:1px solid #1d1c1a">NUEVO</span></sc-if>
-                    <sc-if value="{{ p.disc }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Geist Mono';font-size:11px;padding:1px 6px;background:#1d1c1a;color:#f5f3ee">{{ p.disc }}</span></sc-if>
-                    <sc-if value="{{ p.dest }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Geist Mono';font-size:11px;padding:1px 6px;background:#ece3cf;color:#6b5a3e">DESTACADO</span></sc-if>
+                    <sc-if value="{{ p.nuevo }}" hint-placeholder-val="{{ false }}"><span style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:11px;padding:1px 6px;border:1px solid #1d1c1a">NUEVO</span></sc-if>
+                    <sc-if value="{{ p.disc }}" hint-placeholder-val="{{ false }}"><span style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:11px;padding:1px 6px;background:#1d1c1a;color:#f5f3ee">{{ p.disc }}</span></sc-if>
+                    <sc-if value="{{ p.dest }}" hint-placeholder-val="{{ false }}"><span style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:11px;padding:1px 6px;background:#ece3cf;color:#6b5a3e">DESTACADO</span></sc-if>
                   </span>
                 </span>
               </span>
               <span style="color:#55514a;font-size:13px">{{ p.cat }}</span>
-              <span style="display:flex;flex-direction:column;gap:2px;font-family:'Geist Mono';font-size:13px"><span>{{ p.priceFmt }}</span><span style="text-decoration:line-through;color:#5e594f;font-size:11px">{{ p.oldFmt }}</span></span>
+              <span style="display:flex;flex-direction:column;gap:2px;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:13px"><span>{{ p.priceFmt }}</span><span style="text-decoration:line-through;color:#5e594f;font-size:11px">{{ p.oldFmt }}</span></span>
               <span style="display:flex;gap:4px;flex-wrap:wrap">
                 <sc-for list="{{ p.sizes }}" as="s" hint-placeholder-count="4">
-                  <span style="font-family:'Geist Mono';font-size:11px;padding:2px 6px;background:{{ s.bg }};color:{{ s.fg }}">{{ s.label }}</span>
+                  <span style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:11px;padding:2px 6px;background:{{ s.bg }};color:{{ s.fg }}">{{ s.label }}</span>
                 </sc-for>
               </span>
               <span style="font-size:12px;color:{{ p.pubColor }};display:flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:{{ p.pubColor }}"></span>{{ p.pubLabel }}</span>
@@ -193,7 +193,7 @@ input,textarea,select,button{font-family:inherit}
     <!-- CATEGORÍAS -->
     <sc-if value="{{ isCategorias }}" hint-placeholder-val="{{ false }}">
       <div style="background:#fbfaf7;border:1px solid #e2ded5;max-width:760px">
-        <div style="display:grid;grid-template-columns:40px minmax(0,1fr) 100px 120px;gap:14px;padding:12px 18px;font-family:'Geist Mono';font-size:11px;letter-spacing:0.05em;color:#5e594f;text-transform:uppercase;border-bottom:1px solid #e2ded5">
+        <div style="display:grid;grid-template-columns:40px minmax(0,1fr) 100px 120px;gap:14px;padding:12px 18px;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:11px;letter-spacing:0.05em;color:#5e594f;text-transform:uppercase;border-bottom:1px solid #e2ded5">
           <span>Orden</span><span>Categoría</span><span>Productos</span><span>Visible en menú</span>
         </div>
         <sc-for list="{{ catRows }}" as="c" hint-placeholder-count="6">
@@ -203,7 +203,7 @@ input,textarea,select,button{font-family:inherit}
               <button onClick="{{ c.down }}" style="border:0;background:none;cursor:pointer;font-size:11px;padding:0;color:#5e594f">▼</button>
             </span>
             <span>{{ c.name }}</span>
-            <span style="font-family:'Geist Mono';font-size:12px">{{ c.count }}</span>
+            <span style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:12px">{{ c.count }}</span>
             <button onClick="{{ c.toggle }}" style="width:38px;height:22px;border-radius:11px;border:0;background:{{ c.tBg }};position:relative;cursor:pointer;padding:0"><span style="position:absolute;top:3px;left:{{ c.tX }};width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s"></span></button>
           </div>
         </sc-for>
@@ -222,8 +222,8 @@ input,textarea,select,button{font-family:inherit}
           <div style="background:#fbfaf7;border:1px solid #e2ded5;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center">
             <div style="display:flex;flex-direction:column;gap:6px">
               <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-                <span style="font-family:'Geist Mono';font-size:12px;color:#5e594f">{{ r.id }} · pedido {{ r.order }}</span>
-                <span style="font-family:'Geist Mono';font-size:11px;padding:2px 7px;border:1px solid #1d1c1a">{{ r.typeUp }}</span>
+                <span style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:12px;color:#5e594f">{{ r.id }} · pedido {{ r.order }}</span>
+                <span style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:11px;padding:2px 7px;border:1px solid #1d1c1a">{{ r.typeUp }}</span>
                 <span style="font-size:11px;padding:3px 8px;border-radius:10px;background:{{ r.bg }};color:{{ r.fg }}">{{ r.status }}</span>
               </div>
               <div style="font-size:15px">{{ r.customer }} — {{ r.item }}</div>
@@ -257,7 +257,7 @@ input,textarea,select,button{font-family:inherit}
             <sc-if value="{{ g.hasImages }}" hint-placeholder-val="{{ false }}">
               <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px">
                 <sc-for list="{{ g.images }}" as="im" hint-placeholder-count="4">
-                  <div style="aspect-ratio:4/5;background:repeating-linear-gradient(135deg,#e7e3da 0 8px,#efece5 8px 16px);border:1px dashed #cfcabf;display:grid;place-items:center;font-family:'Geist Mono';font-size:11px;color:#5e594f;text-align:center;padding:8px">{{ im }}</div>
+                  <div style="aspect-ratio:4/5;background:repeating-linear-gradient(135deg,#e7e3da 0 8px,#efece5 8px 16px);border:1px dashed #cfcabf;display:grid;place-items:center;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:11px;color:#5e594f;text-align:center;padding:8px">{{ im }}</div>
                 </sc-for>
               </div>
             </sc-if>
@@ -301,42 +301,42 @@ input,textarea,select,button{font-family:inherit}
   <div style="position:fixed;top:0;right:0;bottom:0;width:520px;max-width:100%;background:#fbfaf7;z-index:21;overflow-y:auto;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,0.08)">
     <div style="padding:24px 28px;border-bottom:1px solid #e2ded5;display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
       <div style="display:flex;flex-direction:column;gap:6px">
-        <span style="font-family:'Geist Mono';font-size:12px;color:#5e594f">{{ order.date }}</span>
-        <h2 style="margin:0;font-family:Newsreader;font-weight:400;font-size:30px">Pedido {{ order.id }}</h2>
+        <span style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:12px;color:#5e594f">{{ order.date }}</span>
+        <h2 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:30px">Pedido {{ order.id }}</h2>
       </div>
       <button onClick="{{ closeDrawer }}" style="border:0;background:none;font-size:22px;cursor:pointer;line-height:1">×</button>
     </div>
     <div style="padding:22px 28px;display:flex;flex-direction:column;gap:24px">
       <div style="display:flex;flex-direction:column;gap:10px">
-        <div style="font-family:'Geist Mono';font-size:11px;letter-spacing:0.06em;color:#5e594f">ESTADO</div>
+        <div style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:11px;letter-spacing:0.06em;color:#5e594f">ESTADO</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <sc-for list="{{ orderStatusBtns }}" as="s" hint-placeholder-count="6">
             <button onClick="{{ s.set }}" style="padding:6px 11px;border-radius:14px;font-size:12px;cursor:pointer;border:1px solid {{ s.border }};background:{{ s.bg }};color:{{ s.fg }}">{{ s.label }}</button>
           </sc-for>
         </div>
         <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#55514a;margin-top:6px">Código de seguimiento
-          <input value="{{ order.tracking }}" onChange="{{ setTracking }}" placeholder="Ej. 360002817465" style="width:100%;padding:10px 12px;border:1px solid #d9d5cc;background:#fff;font-size:14px;border-radius:2px;outline:none;font-family:'Geist Mono'">
+          <input value="{{ order.tracking }}" onChange="{{ setTracking }}" placeholder="Ej. 360002817465" style="width:100%;padding:10px 12px;border:1px solid #d9d5cc;background:#fff;font-size:14px;border-radius:2px;outline:none;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace">
         </label>
       </div>
       <div style="display:flex;flex-direction:column;gap:0">
-        <div style="font-family:'Geist Mono';font-size:11px;letter-spacing:0.06em;color:#5e594f;margin-bottom:8px">PRENDAS</div>
+        <div style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:11px;letter-spacing:0.06em;color:#5e594f;margin-bottom:8px">PRENDAS</div>
         <sc-for list="{{ order.lines }}" as="l" hint-placeholder-count="2">
           <div style="display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #ebe8e1">
             <span style="width:44px;height:54px;background:repeating-linear-gradient(135deg,#e7e3da 0 6px,#efece5 6px 12px);border:1px solid #e2ded5"></span>
             <span style="display:flex;flex-direction:column;gap:3px;font-size:14px"><span>{{ l.name }}</span><span style="font-size:12px;color:#5e594f">Talle {{ l.size }} · {{ l.qty }} u.</span></span>
-            <span style="font-family:'Geist Mono';font-size:13px">{{ l.subFmt }}</span>
+            <span style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:13px">{{ l.subFmt }}</span>
           </div>
         </sc-for>
         <div style="border-top:1px solid #1d1c1a;margin-top:4px;padding-top:12px;display:flex;flex-direction:column;gap:6px;font-size:14px">
-          <div style="display:flex;justify-content:space-between"><span style="color:#55514a">Subtotal</span><span style="font-family:'Geist Mono';font-size:13px">{{ order.subFmt }}</span></div>
-          <div style="display:flex;justify-content:space-between"><span style="color:#55514a">Envío</span><span style="font-family:'Geist Mono';font-size:13px">{{ order.shipFmt }}</span></div>
-          <div style="display:flex;justify-content:space-between;font-weight:500"><span>Total</span><span style="font-family:'Geist Mono';font-size:14px">{{ order.totalFmt }}</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:#55514a">Subtotal</span><span style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:13px">{{ order.subFmt }}</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:#55514a">Envío</span><span style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:13px">{{ order.shipFmt }}</span></div>
+          <div style="display:flex;justify-content:space-between;font-weight:500"><span>Total</span><span style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:14px">{{ order.totalFmt }}</span></div>
         </div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;font-size:14px">
-        <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Geist Mono';font-size:11px;letter-spacing:0.06em;color:#5e594f">CLIENTE</span><span>{{ order.customer }}</span><a href="mailto:{{ order.email }}" style="font-size:13px">{{ order.email }}</a><span style="font-size:13px;color:#55514a">{{ order.phone }}</span></div>
-        <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Geist Mono';font-size:11px;letter-spacing:0.06em;color:#5e594f">ENVÍO</span><span>{{ order.ship }}</span><span style="font-size:13px;color:#55514a">{{ order.address }}</span><span style="font-size:13px;color:#55514a">{{ order.city }}</span></div>
-        <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Geist Mono';font-size:11px;letter-spacing:0.06em;color:#5e594f">PAGO</span><span>{{ order.payment }}</span></div>
+        <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:11px;letter-spacing:0.06em;color:#5e594f">CLIENTE</span><span>{{ order.customer }}</span><a href="mailto:{{ order.email }}" style="font-size:13px">{{ order.email }}</a><span style="font-size:13px;color:#55514a">{{ order.phone }}</span></div>
+        <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:11px;letter-spacing:0.06em;color:#5e594f">ENVÍO</span><span>{{ order.ship }}</span><span style="font-size:13px;color:#55514a">{{ order.address }}</span><span style="font-size:13px;color:#55514a">{{ order.city }}</span></div>
+        <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:11px;letter-spacing:0.06em;color:#5e594f">PAGO</span><span>{{ order.payment }}</span></div>
       </div>
       <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#55514a">Nota interna
         <textarea value="{{ order.note }}" onChange="{{ setNote }}" rows="3" style="width:100%;padding:10px 12px;border:1px solid #d9d5cc;background:#fff;font-size:14px;border-radius:2px;outline:none;resize:vertical"></textarea>
@@ -351,15 +351,15 @@ input,textarea,select,button{font-family:inherit}
   <div style="position:fixed;top:0;right:0;bottom:0;width:560px;max-width:100%;background:#fbfaf7;z-index:21;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,0.08)">
     <div style="padding:24px 28px;border-bottom:1px solid #e2ded5;display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
       <div style="display:flex;flex-direction:column;gap:6px">
-        <span style="font-family:'Geist Mono';font-size:12px;color:#5e594f">{{ draftKicker }}</span>
-        <h2 style="margin:0;font-family:Newsreader;font-weight:400;font-size:30px">{{ draftTitle }}</h2>
+        <span style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:12px;color:#5e594f">{{ draftKicker }}</span>
+        <h2 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:30px">{{ draftTitle }}</h2>
       </div>
       <button onClick="{{ closeDrawer }}" style="border:0;background:none;font-size:22px;cursor:pointer;line-height:1">×</button>
     </div>
     <div style="padding:22px 28px;display:flex;flex-direction:column;gap:22px;overflow-y:auto;flex:1">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-        <div style="aspect-ratio:4/5;background:repeating-linear-gradient(135deg,#e7e3da 0 8px,#efece5 8px 16px);border:1px dashed #cfcabf;display:grid;place-items:center;font-family:'Geist Mono';font-size:11px;color:#5e594f">foto frente</div>
-        <div style="aspect-ratio:4/5;background:repeating-linear-gradient(135deg,#e7e3da 0 8px,#efece5 8px 16px);border:1px dashed #cfcabf;display:grid;place-items:center;font-family:'Geist Mono';font-size:11px;color:#5e594f">foto espalda (hover)</div>
+        <div style="aspect-ratio:4/5;background:repeating-linear-gradient(135deg,#e7e3da 0 8px,#efece5 8px 16px);border:1px dashed #cfcabf;display:grid;place-items:center;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:11px;color:#5e594f">foto frente</div>
+        <div style="aspect-ratio:4/5;background:repeating-linear-gradient(135deg,#e7e3da 0 8px,#efece5 8px 16px);border:1px dashed #cfcabf;display:grid;place-items:center;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:11px;color:#5e594f">foto espalda (hover)</div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
         <sc-for list="{{ draftFields }}" as="f" hint-placeholder-count="5">
@@ -374,15 +374,15 @@ input,textarea,select,button{font-family:inherit}
           </select>
         </label>
         <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#55514a">Descuento calculado
-          <div style="padding:10px 12px;border:1px solid #e2ded5;font-family:'Geist Mono';font-size:14px;color:#1d1c1a">{{ draftDisc }}</div>
+          <div style="padding:10px 12px;border:1px solid #e2ded5;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:14px;color:#1d1c1a">{{ draftDisc }}</div>
         </div>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px">
-        <div style="font-family:'Geist Mono';font-size:11px;letter-spacing:0.06em;color:#5e594f">STOCK POR TALLE</div>
+        <div style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:11px;letter-spacing:0.06em;color:#5e594f">STOCK POR TALLE</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px">
           <sc-for list="{{ draftSizes }}" as="s" hint-placeholder-count="4">
             <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#55514a">{{ s.size }}
-              <input type="number" min="0" value="{{ s.value }}" onChange="{{ s.onChange }}" style="width:100%;padding:8px 10px;border:1px solid #d9d5cc;background:#fff;font-size:14px;border-radius:2px;outline:none;font-family:'Geist Mono'">
+              <input type="number" min="0" value="{{ s.value }}" onChange="{{ s.onChange }}" style="width:100%;padding:8px 10px;border:1px solid #d9d5cc;background:#fff;font-size:14px;border-radius:2px;outline:none;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace">
             </label>
           </sc-for>
         </div>
