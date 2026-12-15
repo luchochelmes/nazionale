@@ -78,7 +78,7 @@ input::placeholder{color:currentColor;opacity:.5}
       <div style="max-width:1280px; margin:0 auto; padding:0 var(--m,32px); box-sizing:content-box; display:grid; grid-template-columns:repeat(var(--cols,12),minmax(0,1fr)); column-gap:var(--gut,24px)">
         <label style="grid-column:1 / -1; display:flex; align-items:center; gap:16px; height:80px">
           <span style="font-size:11px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; opacity:.7">Buscar</span>
-          <input ref="{{ searchRef }}" value="{{ query }}" onChange="{{ onQuery }}" onKeyDown="{{ onQueryKey }}" placeholder="Buscar remeras, botines…" aria-label="Buscar productos" style="flex:1; min-width:0; height:48px; border:0; background:transparent; font-family:'Barlow Semi Condensed',sans-serif; font-size:26px; color:inherit; outline:none">
+          <input ref="{{ searchRef }}" value="{{ query }}" onChange="{{ onQuery }}" onKeyDown="{{ onQueryKey }}" placeholder="Buscar remeras, botines…" aria-label="Buscar productos" style="flex:1; min-width:0; height:48px; border:0; background:transparent; font-family:'Barlow Semi Condensed',sans-serif; font-size:clamp(15px,4.4vw,26px); color:inherit; outline:none">
           <button onClick="{{ toggleSearch }}" style="height:48px; padding:0 4px; border:0; background:transparent; color:inherit; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase">Cerrar</button>
         </label>
       </div>
