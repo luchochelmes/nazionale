@@ -41,7 +41,6 @@ a:hover{color:inherit}
 button{font-family:'Barlow Semi Condensed',sans-serif}
 :focus-visible{outline:2px solid #A8232F;outline-offset:3px}
 ::selection{background:#121212;color:#F3EDE2}
-html[data-cursor-on],html[data-cursor-on] *{cursor:none!important}
 [data-hscroll]::-webkit-scrollbar{display:none}
 [role="toolbar"][data-hscroll]{position:relative}
 [role="toolbar"][data-hscroll]::after{content:'';position:absolute;top:0;right:0;bottom:0;width:32px;background:linear-gradient(90deg,rgba(243,237,226,0),#F3EDE2 80%);pointer-events:none}
@@ -121,7 +120,7 @@ input::placeholder{color:currentColor;opacity:.5}
           <span style="position:absolute; right:6px; bottom:3px; width:3px; height:40px; background:linear-gradient(90deg,#C9C5BD,#7B776F)"></span>
         </div>
       </div>
-      <div ref="{{ rackRef }}" data-hscroll="" data-cursor="Girar" role="group" aria-label="Perchero de la nueva colección. Usá Tab para recorrer las prendas y Enter para abrir la vista rápida." onClick="{{ onRackClick }}" style="position:relative; display:flex; justify-content:var(--rack-jc,space-evenly); overflow-x:var(--rack-ov,visible); overflow-y:var(--rack-ovy,visible); scroll-snap-type:x mandatory; scrollbar-width:none; padding:0 var(--rack-pad,24px) 96px; margin-top:-5px">
+      <div ref="{{ rackRef }}" data-hscroll="" role="group" aria-label="Perchero de la nueva colección. Usá Tab para recorrer las prendas y Enter para abrir la vista rápida." onClick="{{ onRackClick }}" style="position:relative; display:flex; justify-content:var(--rack-jc,space-evenly); overflow-x:var(--rack-ov,visible); overflow-y:var(--rack-ovy,visible); scroll-snap-type:x mandatory; scrollbar-width:none; padding:0 var(--rack-pad,24px) 96px; margin-top:-5px">
         <sc-for list="{{ rack }}" as="r" hint-placeholder-count="10">
           <button data-slot="{{ r.i }}" aria-label="{{ r.aria }}" onClick="{{ r.onClick }}" onFocus="{{ r.onFocus }}" onBlur="{{ r.onBlur }}" style="position:relative; flex:0 0 auto; width:var(--slot-w,clamp(96px,11vw,170px)); aspect-ratio:240 / 300; padding:0; border:0; background:none; scroll-snap-align:center; display:block">
             <span data-shadow="" style="position:absolute; left:12%; right:12%; top:calc(100% + 10px); height:16px; border-radius:50%; background:radial-gradient(closest-side,rgba(80,56,30,.26),rgba(80,56,30,0)); display:block"></span>
@@ -166,7 +165,7 @@ input::placeholder{color:currentColor;opacity:.5}
     <div style="max-width:1280px; margin:48px auto 0; padding:0 var(--m,32px); box-sizing:content-box; display:grid; grid-template-columns:repeat(var(--cols,12),minmax(0,1fr)); column-gap:var(--gut,24px); row-gap:40px">
       <sc-for list="{{ featured }}" as="p" hint-placeholder-count="4">
         <div data-reveal="" style="grid-column:var(--g-card,span 3); display:flex">
-          <article data-card="" data-cursor="Ver" onMouseEnter="{{ p.onEnter }}" onMouseLeave="{{ p.onLeave }}" onFocus="{{ p.onEnter }}" onBlur="{{ p.onLeave }}" style="flex:1; display:flex; flex-direction:column; background:#FBF9F5; transition:transform .5s cubic-bezier(.22,1,.36,1), box-shadow .5s cubic-bezier(.22,1,.36,1)" style-hover="transform:translateY(-4px); box-shadow:0 24px 48px -28px rgba(18,18,18,.35)">
+          <article data-card="" onMouseEnter="{{ p.onEnter }}" onMouseLeave="{{ p.onLeave }}" onFocus="{{ p.onEnter }}" onBlur="{{ p.onLeave }}" style="flex:1; display:flex; flex-direction:column; background:#FBF9F5; transition:transform .5s cubic-bezier(.22,1,.36,1), box-shadow .5s cubic-bezier(.22,1,.36,1)" style-hover="transform:translateY(-4px); box-shadow:0 24px 48px -28px rgba(18,18,18,.35)">
             <div onClick="{{ p.onOpen }}" style="position:relative; aspect-ratio:4 / 5; overflow:hidden">
               <img data-img="" src="{{ p.front }}" alt="{{ p.alt }}" loading="lazy" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; opacity:{{ p.frontOp }}; transform:scale({{ p.imgScale }}); transition:opacity .5s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1)">
               <img src="{{ p.back }}" alt="" aria-hidden="true" loading="lazy" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:contain; background:#F3EDE2; opacity:{{ p.backOp }}; transform:scale({{ p.imgScale }}); transition:opacity .5s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1)">
@@ -222,7 +221,7 @@ input::placeholder{color:currentColor;opacity:.5}
     <div ref="{{ catRef }}" style="max-width:1280px; margin:48px auto 0; padding:0 var(--m,32px); box-sizing:content-box; display:grid; grid-template-columns:repeat(var(--cols,12),minmax(0,1fr)); column-gap:var(--gut,24px); row-gap:40px">
       <sc-for list="{{ catalog }}" as="p" hint-placeholder-count="8">
         <div style="grid-column:var(--g-card,span 3); display:flex">
-          <article data-card="" data-cursor="Ver" onMouseEnter="{{ p.onEnter }}" onMouseLeave="{{ p.onLeave }}" onFocus="{{ p.onEnter }}" onBlur="{{ p.onLeave }}" style="flex:1; display:flex; flex-direction:column; background:#FBF9F5; transition:transform .5s cubic-bezier(.22,1,.36,1), box-shadow .5s cubic-bezier(.22,1,.36,1)" style-hover="transform:translateY(-4px); box-shadow:0 24px 48px -28px rgba(18,18,18,.35)">
+          <article data-card="" onMouseEnter="{{ p.onEnter }}" onMouseLeave="{{ p.onLeave }}" onFocus="{{ p.onEnter }}" onBlur="{{ p.onLeave }}" style="flex:1; display:flex; flex-direction:column; background:#FBF9F5; transition:transform .5s cubic-bezier(.22,1,.36,1), box-shadow .5s cubic-bezier(.22,1,.36,1)" style-hover="transform:translateY(-4px); box-shadow:0 24px 48px -28px rgba(18,18,18,.35)">
             <div onClick="{{ p.onOpen }}" style="position:relative; aspect-ratio:4 / 5; overflow:hidden">
               <img data-img="" src="{{ p.front }}" alt="{{ p.alt }}" loading="lazy" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; opacity:{{ p.frontOp }}; transform:scale({{ p.imgScale }}); transition:opacity .5s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1)">
               <img src="{{ p.back }}" alt="" aria-hidden="true" loading="lazy" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:contain; background:#F3EDE2; opacity:{{ p.backOp }}; transform:scale({{ p.imgScale }}); transition:opacity .5s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1)">
@@ -614,11 +613,6 @@ input::placeholder{color:currentColor;opacity:.5}
   </div>
 </sc-if>
 
-<div ref="{{ cursorRef }}" aria-hidden="true" style="position:fixed; left:0; top:0; width:84px; height:84px; margin:-42px 0 0 -42px; pointer-events:none; z-index:10000; display:none">
-  <div data-ring="" style="width:100%; height:100%; border-radius:50%; background:#fff; mix-blend-mode:difference; transform:scale(.1); transition:transform .45s cubic-bezier(.22,1,.36,1), background-color .3s; display:flex; align-items:center; justify-content:center">
-    <span data-lab="" style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:#F3EDE2; opacity:0; transition:opacity .3s"></span>
-  </div>
-</div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
@@ -626,7 +620,7 @@ class Component extends DCLogic {
 
   navRef = React.createRef(); rackRef = React.createRef(); barRef = React.createRef(); badgeRef = React.createRef(); cartBtnRef = React.createRef();
   qvImgRef = React.createRef(); qvCloseRef = React.createRef(); cartCloseRef = React.createRef(); parRef = React.createRef(); wordRef = React.createRef();
-  catRef = React.createRef(); cursorRef = React.createRef(); searchRef = React.createRef();
+  catRef = React.createRef(); searchRef = React.createRef();
 
   EASE = 'cubic-bezier(.22,1,.36,1)';
   KEY = 'nazionale.cart.v1'; OLD_KEY = 'nationale.cart.v1';
@@ -686,7 +680,7 @@ class Component extends DCLogic {
     window.addEventListener('resize', this.applyBp);
     window.addEventListener('scroll', this.onScroll, { passive: true });
     window.addEventListener('keydown', this.onKey);
-    this.initRack(); this.initCursor(); this.initReveal(); this.initCounters();
+    this.initRack(); this.initMagnetic(); this.initReveal(); this.initCounters();
     this.updateScroll();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { this.fitWord(); this.measureRack(); });
     this._last = performance.now(); this._raf = requestAnimationFrame(this.tick);
@@ -694,9 +688,9 @@ class Component extends DCLogic {
   componentWillUnmount() {
     cancelAnimationFrame(this._raf);
     window.removeEventListener('resize', this.applyBp); window.removeEventListener('scroll', this.onScroll); window.removeEventListener('keydown', this.onKey);
-    window.removeEventListener('pointermove', this.onPM); document.removeEventListener('pointerover', this.onPO);
+    window.removeEventListener('pointermove', this.onPM);
     if (this._io) this._io.disconnect(); if (this._cio) this._cio.disconnect(); if (this._hio) this._hio.disconnect();
-    document.documentElement.removeAttribute('data-cursor-on'); document.documentElement.style.overflow = '';
+    document.documentElement.style.overflow = '';
   }
   componentDidUpdate(pp, ps = {}) {
     const s = this.state, lock = s.cartOpen || s.qvOpen || s.menuOpen || !!s.infoModal || s.regretOpen;
@@ -816,7 +810,6 @@ class Component extends DCLogic {
   tick = (now) => {
     const dt = Math.min(0.033, Math.max(0.001, (now - this._last) / 1000)); this._last = now;
     if (this._heroVis && this.ensureRack()) this.stepRack(dt, now);
-    this.stepCursor();
     this._raf = requestAnimationFrame(this.tick);
   };
   spring(g, k, target, stiff, damp, dt) { const v = 'v' + k; g[v] += (stiff * (target - g[k]) - damp * g[v]) * dt; g[k] += g[v] * dt; }
@@ -859,41 +852,16 @@ class Component extends DCLogic {
   }
 
   /* ---------- Cursor, magnetic, reveal, counters ---------- */
-  initCursor() {
+  initMagnetic() {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    const el = this.cursorRef.current; if (!el) return;
-    this.cur = { el, ring: el.querySelector('[data-ring]'), lab: el.querySelector('[data-lab]'), x: -100, y: -100, mx: -100, my: -100, mode: '' };
-    el.style.display = 'block';
-    document.documentElement.setAttribute('data-cursor-on', '');
     window.addEventListener('pointermove', this.onPM, { passive: true });
-    document.addEventListener('pointerover', this.onPO);
-    document.addEventListener('mouseleave', () => { el.style.opacity = '0'; });
-    document.addEventListener('mouseenter', () => { el.style.opacity = '1'; });
   }
   onPM = (e) => {
-    if (!this.cur) return; this.cur.mx = e.clientX; this.cur.my = e.clientY;
     if (this.reduced) return;
     const m = e.target.closest ? e.target.closest('[data-magnetic]') : null;
     if (m !== this._mag) { if (this._mag) { this._mag.style.transform = 'translate3d(0,0,0)'; } this._mag = m; if (m) m.style.transition = (m.style.transition ? m.style.transition + ', ' : '') + `transform .4s ${this.EASE}`; }
     if (m) { const r = m.getBoundingClientRect(); m.style.transform = `translate3d(${((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1)}px,${((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1)}px,0)`; }
   };
-  onPO = (e) => {
-    if (!this.cur || !e.target.closest) return;
-    const tl = e.target.closest('[data-cursor]'), link = e.target.closest('a, button, select, label, input');
-    let mode = 'dot', text = '';
-    if (tl && !(link && tl.contains(link) && link.tagName === 'BUTTON' && !link.hasAttribute('data-slot'))) { mode = 'label'; text = tl.getAttribute('data-cursor'); }
-    else if (link) mode = 'link';
-    if (mode === this.cur.mode && text === this.cur.text) return;
-    this.cur.mode = mode; this.cur.text = text;
-    const { ring, lab } = this.cur;
-    ring.style.background = '#fff'; ring.style.mixBlendMode = 'difference'; lab.style.opacity = '0';
-    ring.style.transform = mode === 'label' ? 'scale(.26)' : mode === 'link' ? 'scale(.2)' : 'scale(.1)';
-  };
-  stepCursor() {
-    const c = this.cur; if (!c) return;
-    const k = this.reduced ? 1 : 0.22; c.x += (c.mx - c.x) * k; c.y += (c.my - c.y) * k;
-    c.el.style.transform = `translate3d(${c.x.toFixed(1)}px,${c.y.toFixed(1)}px,0)`;
-  }
   initReveal() {
     if (this.reduced || !('IntersectionObserver' in window)) return;
     const els = [...document.querySelectorAll('[data-reveal]')], E = this.EASE;
@@ -1028,7 +996,7 @@ class Component extends DCLogic {
     const t = s.toast || {};
 
     return {
-      navRef: this.navRef, rackRef: this.rackRef, barRef: this.barRef, badgeRef: this.badgeRef, cartBtnRef: this.cartBtnRef, qvImgRef: this.qvImgRef, qvCloseRef: this.qvCloseRef, cartCloseRef: this.cartCloseRef, parRef: this.parRef, wordRef: this.wordRef, catRef: this.catRef, cursorRef: this.cursorRef, searchRef: this.searchRef,
+      navRef: this.navRef, rackRef: this.rackRef, barRef: this.barRef, badgeRef: this.badgeRef, cartBtnRef: this.cartBtnRef, qvImgRef: this.qvImgRef, qvCloseRef: this.qvCloseRef, cartCloseRef: this.cartCloseRef, parRef: this.parRef, wordRef: this.wordRef, catRef: this.catRef, searchRef: this.searchRef,
       navLinks: this.SECTIONS.map(([id, label]) => ({ href: '#' + id, label, current: s.active === id ? 'true' : 'false', bs: s.active === id ? '100% 1px' : '0% 1px' })),
       menuLinks: this.SECTIONS.map(([id, label], i) => ({ href: '#' + id, label, n: '0' + (i + 1), y: s.menuOpen ? 'translate3d(0,0,0)' : 'translate3d(0,32px,0)', d: (s.menuOpen ? 120 + i * 70 : 0) + 'ms' })),
       menuVis: s.menuOpen ? 'visible' : 'hidden', menuO: s.menuOpen ? 1 : 0, menuExp: s.menuOpen ? 'true' : 'false', menuAria: s.menuOpen ? 'Cerrar menú' : 'Abrir menú',
