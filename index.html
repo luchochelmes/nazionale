@@ -330,8 +330,8 @@ input::placeholder{color:currentColor;opacity:.5}
     <div style="grid-column:var(--g-fb2,5 / span 5); display:flex; flex-direction:column; gap:12px">
       <p style="margin:0; font-size:11px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:#A39D92">Medios de pago</p>
       <ul aria-label="Medios de pago" style="list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px">
+        <li style="height:32px; padding:0 12px; display:flex; align-items:center; border:1px solid rgba(243,237,226,.24); border-radius:2px; font-size:11px; font-weight:600; letter-spacing:.06em">Efectivo</li>
         <li style="height:32px; padding:0 12px; display:flex; align-items:center; border:1px solid rgba(243,237,226,.24); border-radius:2px; font-size:11px; font-weight:600; letter-spacing:.06em">Transferencia</li>
-        <li style="height:32px; padding:0 12px; display:flex; align-items:center; border:1px solid rgba(243,237,226,.24); border-radius:2px; font-size:11px; font-weight:600; letter-spacing:.06em">Mercado Pago</li>
       </ul>
     </div>
     <div style="grid-column:var(--g-fb3,10 / span 3); display:flex; justify-content:var(--fb3-js,flex-end); align-items:flex-start">
@@ -403,7 +403,7 @@ input::placeholder{color:currentColor;opacity:.5}
         </div>
       </sc-if>
       <ul style="list-style:none; margin:0; padding:16px 0 0; border-top:1px solid #D9D2C4; display:flex; flex-direction:column; gap:8px; font-size:12px; color:#6B665E">
-        <li>Envío gratis en compras desde $ 150.000</li>
+        <li>Envío gratis en compras desde $ 80.000</li>
         <li>Cambios sin cargo durante 30 días</li>
         <li>Confeccionado en Córdoba</li>
       </ul>
@@ -532,7 +532,9 @@ input::placeholder{color:currentColor;opacity:.5}
     <sc-if value="{{ isInfoEnvios }}" hint-placeholder-val="{{ false }}">
       <div style="display:flex; flex-direction:column; gap:12px; font-size:14px; line-height:1.7; color:#2B2420">
         <p style="margin:0">Hacemos envíos a todo el país con Andreani y Correo Argentino.</p>
-        <p style="margin:0">El costo de envío es de $ 6.900. Es gratis en compras desde $ 150.000.</p>
+        <p style="margin:0">El costo de envío es de $ 6.900. Es gratis en compras desde $ 80.000.</p>
+        <p style="margin:0">También podés retirar tu pedido sin cargo coordinando por WhatsApp, por la zona de Alta Córdoba.</p>
+        <p style="margin:0">Aceptamos pagos en efectivo o por transferencia bancaria.</p>
         <p style="margin:0; font-size:12px; color:#6B665E"><!-- TODO: confirmar tiempos de entrega reales -->Tiempos de entrega estimados a confirmar.</p>
       </div>
     </sc-if>
@@ -548,9 +550,9 @@ input::placeholder{color:currentColor;opacity:.5}
     <sc-if value="{{ isInfoFaq }}" hint-placeholder-val="{{ false }}">
       <div style="display:flex; flex-direction:column; gap:20px; font-size:14px; line-height:1.7; color:#2B2420">
         <div><p style="margin:0 0 4px; font-weight:600">¿Cómo compro?</p><p style="margin:0">Agregá tus prendas al carrito y finalizá el pedido por WhatsApp. Coordinamos ahí el pago y el envío.</p></div>
-        <div><p style="margin:0 0 4px; font-weight:600">¿Qué medios de pago aceptan?</p><p style="margin:0">Transferencia bancaria y Mercado Pago.</p></div>
+        <div><p style="margin:0 0 4px; font-weight:600">¿Qué medios de pago aceptan?</p><p style="margin:0">Solo efectivo o transferencia bancaria.</p></div>
         <div><p style="margin:0 0 4px; font-weight:600">¿Puedo cambiar el talle?</p><p style="margin:0">Sí, tenés 30 días para hacer un cambio sin cargo.</p></div>
-        <div><p style="margin:0 0 4px; font-weight:600">¿Hacen envíos a todo el país?</p><p style="margin:0">Sí, con Andreani y Correo Argentino.</p></div>
+        <div><p style="margin:0 0 4px; font-weight:600">¿Hacen envíos a todo el país?</p><p style="margin:0">Sí, con Andreani y Correo Argentino. También podés retirar tu pedido sin cargo coordinando por WhatsApp, por la zona de Alta Córdoba.</p></div>
         <p style="margin:0; font-size:12px; color:#6B665E"><!-- TODO: completar con preguntas reales de clientes --></p>
       </div>
     </sc-if>
@@ -629,7 +631,7 @@ class Component extends DCLogic {
   EASE = 'cubic-bezier(.22,1,.36,1)';
   KEY = 'nazionale.cart.v1'; OLD_KEY = 'nationale.cart.v1';
   WHATSAPP_NUMBER = '5493515570055';
-  FREE = 150000; SHIP = 6900;
+  FREE = 80000; SHIP = 6900;
   COL = {
     blanco: { n: 'Blanco', h: '#F4F2EE' }, negro: { n: 'Negro', h: '#1C1C1C' }, crema: { n: 'Crema', h: '#E9E1CF' },
     rojo: { n: 'Rojo', h: '#A3262A' }, gris: { n: 'Gris melange', h: '#BDBDBB' }, celeste: { n: 'Celeste', h: '#AFCDE6' }, azul: { n: 'Azul marino', h: '#26324F' }

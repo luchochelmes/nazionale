@@ -489,11 +489,11 @@ class Component extends DCLogic {
     },
     news: { title: 'Newsletter', text: 'Novedades de la marca, una vez al mes.', ok: '¡Gracias! Te escribimos pronto.' },
     settings: {
-      freeShip: '150000', shipCost: '6900', changeDays: '30', cuotas: '3',
+      freeShip: '80000', shipCost: '6900', changeDays: '30', cuotas: '3',
       email: 'hola@nazionale.com.ar', phone: '+54 351 400 2027', address: '', hours: '',
       instagram: '', pinterest: '', tiktok: ''
     },
-    payments: [['Transferencia', true], ['Mercado Pago', true]]
+    payments: [['Efectivo', true], ['Transferencia', true]]
   };
 
   flash(msg) { this.setState({ toast: msg }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2200); }
